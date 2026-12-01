@@ -1,0 +1,94 @@
+services:
+  spark-master:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark-edge
+    image: mandalauraux/spark-edge:3.5.3
+    container_name: mandalauraux-spark-master
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+      - "4040:4040"
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    volumes:
+      - ./:/workspace
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+    networks:
+      - spark-edge-net
+
+  spark-worker-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark-edge
+    image: mandalauraux/spark-edge:3.5.3
+    container_name: mandalauraux-spark-worker-1
+    hostname: spark-worker-1
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 2g spark://spark-master:7077
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    volumes:
+      - ./:/workspace
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    networks:
+      - spark-edge-net
+
+  spark-worker-2:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark-edge
+    image: mandalauraux/spark-edge:3.5.3
+    container_name: mandalauraux-spark-worker-2
+    hostname: spark-worker-2
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 2g spark://spark-master:7077
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    volumes:
+      - ./:/workspace
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    networks:
+      - spark-edge-net
+
+  spark-worker-3:
+    build:
+      context: .
+      dockerfile: Dockerfile.spark-edge
+    image: mandalauraux/spark-edge:3.5.3
+    container_name: mandalauraux-spark-worker-3
+    hostname: spark-worker-3
+    depends_on:
+      - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 2g spark://spark-master:7077
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+    volumes:
+      - ./:/workspace
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    networks:
+      - spark-edge-net
+
+networks:
+  spark-edge-net:
+    driver: bridge

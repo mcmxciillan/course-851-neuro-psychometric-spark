@@ -1,0 +1,7 @@
+### US-09: Automated VEOG Ocular Regression, ASR Burst Repair & 1/f Aperiodic Spectral Parameterization
+**As a** Neuro-Signal Processing Engineer | **I want to** remove `VEOG` blink artifacts, repair high-amplitude muscle bursts via sliding-window Artifact Subspace Reconstruction (ASR), and separate $1/f^\chi$ aperiodic background slopes from periodic oscillations inside `DspModule` | **So that** ocular artifacts and age-related $1/f$ spectral shifts do not confound Jungian personality decoding.
+
+#### Acceptance Criteria:
+- [ ] **AC-1**: Given a 62-channel recording (`61` scalp + `1` `VEOG`), When `DspModule` executes inside `RDD.mapPartitions`, Then it regresses out `VEOG` ocular projections, applies sliding-window ASR subspace reconstruction on $>20\sigma$ transient bursts prior to Common Average Referencing (CAR), and retains $>85\%$ of recording windows.
+- [ ] **AC-2**: Given a clean $2.0\text{ s}$ epoch's Welch PSD over $1\text{–}40\text{ Hz}$, When `DspModule.parameterize_aperiodic_spectrum()` executes, Then it fits $L(f) = b - \chi \log_{10} f$ and emits aperiodic offset $b$, exponent $\chi$, flattened periodic band powers across 61 scalp channels, and both total and periodic Frontal Alpha Asymmetry ($\text{FAA}_{\text{periodic}}$).
+- [ ] **AC-3**: Given synthetic $1/f^\chi$ signals with injected $10\text{ Hz}$ alpha peaks and simulated `VEOG` eye blinks in `tests/anchor/test_domain_invariants.py`, When tested offline, Then blink power attenuates by $>20\text{ dB}$ and $\chi$ is recovered within $\pm 0.05$.

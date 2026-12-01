@@ -1,0 +1,21 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Rust Build Artifacts
+benchmarks/rust_edge_node/target/
+
+# Large Generated Data & Ephemeral Scratch Caches
+.scratch/
+artifacts/_rust_work/
+artifacts/lemon_features.parquet/
+data/raw/lemon/*.eeg
+data/raw/lemon/*.fdt
+data/raw/lemon/_synthetic_fallback/
+
+# macOS
+.DS_Store

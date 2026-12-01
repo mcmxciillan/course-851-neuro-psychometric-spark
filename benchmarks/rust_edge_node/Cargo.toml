@@ -1,0 +1,10 @@
+[package]
+name = "mandalauraux_rust_edge_bench"
+version = "0.1.0"
+edition = "2021"
+description = "Self-contained zero-GC Rust DSP & Riemannian SPD streaming benchmark for Course 851"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

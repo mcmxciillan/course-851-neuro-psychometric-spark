@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course 851 Research Paper Submission Guide — Distributed Neuro-Psychometric Big Data Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      securityLevel: 'loose',
+      flowchart: { htmlLabels: true, curve: 'basis' }
+    });
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 p-6 md:p-10 max-w-7xl mx-auto space-y-10 font-sans">
+
+  <!-- 1. HERO & SUBMISSION EXECUTIVE SUMMARY -->
+  <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-slate-100 pb-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold uppercase tracking-wider">
+          Course 851: Big Data Analytics &bull; Research Paper Submission Guide
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+          Distributed Neuro-Psychometric Big Data Analytics: 5-Page IEEE Report Guide
+        </h1>
+        <p class="text-slate-600 text-sm md:text-base max-w-4xl leading-relaxed">
+          Complete walkthrough of the <strong>five-page IEEE conference proceedings submission</strong>, mapping all <strong>11 required syllabus elements</strong> to the compiled PDF, the Google Doc, the empirical multi-node Apache Spark benchmarks, and the underlying Python/PySpark domain modules.
+        </p>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-xl p-5 min-w-[270px] shrink-0 space-y-2">
+        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Submission Status</div>
+        <div class="text-lg font-bold">Corey McMillan</div>
+        <div class="text-xs text-indigo-300">Team Lead &amp; Sole Author (Solo Team)</div>
+        <div class="pt-1 flex items-center gap-2 text-xs text-emerald-400 font-medium">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+          11/11 Rubric Elements Verified &bull; 5 Pages Exact
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick-Access Deliverable Cards -->
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Primary Submission Files &amp; Live Links</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="Course_851_IEEE_5Page_Report.pdf" target="_blank" class="group block rounded-xl border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 p-4 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600 text-white">Upload This PDF</span>
+            <span class="text-indigo-600 text-xs font-semibold group-hover:translate-x-0.5 transition">&rarr; Open PDF</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-2 text-sm">Course_851_IEEE_5Page_Report.pdf</div>
+          <p class="text-xs text-slate-600 mt-1">Strictly 5-page IEEE two-column proceedings PDF with 2 figures, 2 tables, flow diagram, and 20 citations.</p>
+        </a>
+
+        <a href="https://docs.google.com/document/d/1I8cHD1DG3GsH-8-g74NC6P7LX39a8WtGjY-bqu1WlHM/edit" target="_blank" rel="noopener noreferrer" class="group block rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 p-4 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white">Google Doc (MCP)</span>
+            <span class="text-emerald-700 text-xs font-semibold group-hover:translate-x-0.5 transition">&rarr; Open Drive</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-2 text-sm">Google Drive Cloud Manuscript</div>
+          <p class="text-xs text-slate-600 mt-1">Editable cloud copy created via Google Drive MCP (<code class="text-[11px]">1I8cHD1DG3GsH...</code>) for collaborative review.</p>
+        </a>
+
+        <a href="Course_851_IEEE_5Page_Report.html" target="_blank" class="group block rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 p-4 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-700 text-white">IEEE Print HTML</span>
+            <span class="text-slate-700 text-xs font-semibold group-hover:translate-x-0.5 transition">&rarr; View HTML</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-2 text-sm">Course_851_IEEE_5Page_Report.html</div>
+          <p class="text-xs text-slate-600 mt-1">Exact CSS Paged Media two-column IEEE source compiled by <code class="text-[11px]">ReportOrchestrator</code>.</p>
+        </a>
+
+        <a href="architecture-dashboard.html" target="_blank" class="group block rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 p-4 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-700 text-white">System Blueprint</span>
+            <span class="text-slate-700 text-xs font-semibold group-hover:translate-x-0.5 transition">&rarr; View Blueprint</span>
+          </div>
+          <div class="font-bold text-slate-900 mt-2 text-sm">architecture-dashboard.html</div>
+          <p class="text-xs text-slate-600 mt-1">8-Pillar Greenfield Architecture dashboard and user stories (<code class="text-[11px]">US-01</code> to <code class="text-[11px]">US-07</code>).</p>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. 11-POINT SYLLABUS RUBRIC TRACEABILITY MATRIX -->
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">1. Complete 11-Element Syllabus Rubric Compliance Matrix</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Every required element from the Course 851 assignment prompt is mapped below to its exact section in the 5-page report and automated verification test in <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">tests/anchor/test_report_completeness.py</code>.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+        Automated Gate: 10/10 Anchor Tests Passing (86% Coverage)
+      </span>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse text-xs md:text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th class="py-3 px-4 font-semibold">#</th>
+            <th class="py-3 px-4 font-semibold">Required Syllabus Element</th>
+            <th class="py-3 px-4 font-semibold">Location in 5-Page PDF</th>
+            <th class="py-3 px-4 font-semibold">How Our Submission Satisfies It</th>
+            <th class="py-3 px-4 font-semibold text-center">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 bg-white">
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">1</td>
+            <td class="py-3 px-4 font-semibold">Submission Guidelines</td>
+            <td class="py-3 px-4 text-slate-600">Page 1 Header Banner</td>
+            <td class="py-3 px-4 text-slate-700">Explicitly states <em>"Solo Team Submission: Corey McMillan (Team Lead &amp; Sole Principal Investigator; no secondary team member submission required)."</em></td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">2</td>
+            <td class="py-3 px-4 font-semibold">Custom Title &amp; Team Roles</td>
+            <td class="py-3 px-4 text-slate-600">Page 1 Title Block</td>
+            <td class="py-3 px-4 text-slate-700">Custom title: <em>"Distributed Neuro-Psychometric Big Data Analytics: Classifying Jungian Extraversion&ndash;Introversion Profiles from High-Density Scalp EEG Using Apache Spark in a Simulated Multi-Node Edge Environment"</em> + Author &amp; Role block.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">3</td>
+            <td class="py-3 px-4 font-semibold">Standard Conference Format (5 Pages)</td>
+            <td class="py-3 px-4 text-slate-600">Pages 1&ndash;5 (All)</td>
+            <td class="py-3 px-4 text-slate-700">Formatted in standard <strong>IEEE Two-Column Conference Proceedings</strong> style (Times New Roman serif typography, Roman numeral sections <code class="text-xs">I</code>&ndash;<code class="text-xs">VII</code>, exact 5-page pagination).</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">4</td>
+            <td class="py-3 px-4 font-semibold">Introduction &amp; Significance</td>
+            <td class="py-3 px-4 text-slate-600">Page 1, Section I</td>
+            <td class="py-3 px-4 text-slate-700">Establishes Carl Jung's (1921) Extraversion&ndash;Introversion typology, NEO-FFI psychometric mapping, the <strong>Four V's of EEG Big Data</strong> (&gt;3.21B samples in LEMON <code class="text-xs">ds000221</code>), and biometric privacy at the edge.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">5</td>
+            <td class="py-3 px-4 font-semibold">Literature Review (&ge;80% Past 5 Yrs)</td>
+            <td class="py-3 px-4 text-slate-600">Pages 1&ndash;2, Section II</td>
+            <td class="py-3 px-4 text-slate-700">Synthesizes 20 peer-reviewed works where <strong>17/20 (85.0%) were published between 2021 and 2025</strong> (exceeding the 80% rule) and identifies <strong>3 explicit research gaps</strong> (Gaps 1&ndash;3).</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">85.0% &ge; 80%</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">6</td>
+            <td class="py-3 px-4 font-semibold">Contributions Section</td>
+            <td class="py-3 px-4 text-slate-600">Page 2, Section III</td>
+            <td class="py-3 px-4 text-slate-700">Four bulleted technical contributions directly addressing Gaps 1&ndash;3: PySpark broadcast DSP + Riemannian SPD pipeline, leakage-free Subject-Wise MLlib decoding, containerized multi-node scaling, and edge profiling.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">7</td>
+            <td class="py-3 px-4 font-semibold">Computational Flow Diagram</td>
+            <td class="py-3 px-4 text-slate-600">Page 2, Top (<code class="text-xs">fig_flow_diagram.png</code>)</td>
+            <td class="py-3 px-4 text-slate-700">Full-width 4-stage architectural diagram illustrating mathematical operators from BIDS ingestion ($f_s=250\text{ Hz}$) through broadcast FIR filtering, Welch PSD + Ledoit-Wolf SPD tangent space, to Spark MLlib CV.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">8</td>
+            <td class="py-3 px-4 font-semibold">Methodology Section</td>
+            <td class="py-3 px-4 text-slate-600">Pages 2&ndash;3, Section IV</td>
+            <td class="py-3 px-4 text-slate-700">Structured sequentially around Stages 1&ndash;4 of the flow diagram with exact equations for CAR, Welch band integration, $\text{FAA} = \ln P_\alpha(\text{F4}) - \ln P_\alpha(\text{F3})$, Ledoit-Wolf shrinkage, and Log-Euclidean projection.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">9</td>
+            <td class="py-3 px-4 font-semibold">Preliminary Results (2 Figs &amp; 2 Tables)</td>
+            <td class="py-3 px-4 text-slate-600">Pages 3&ndash;4, Section V</td>
+            <td class="py-3 px-4 text-slate-700">Includes <strong>Table I</strong> (Multi-Node Scaling: $1.00\times \to 1.70\times \to 2.23\times$), <strong>Table II</strong> (Subject-Wise MLlib ROC-AUC across 5 models), <strong>Figure 1</strong> (Speedup &amp; Stage Latency), and <strong>Figure 2</strong> (FAA/TBR Boxplots &amp; ROC Curves).</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">2 Figs + 2 Tabs</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">10</td>
+            <td class="py-3 px-4 font-semibold">Future Work &amp; Timeline</td>
+            <td class="py-3 px-4 text-slate-600">Page 4, Section VI</td>
+            <td class="py-3 px-4 text-slate-700">Outlines remaining research milestones <strong>M1 through M5 (Weeks 1&ndash;15)</strong> with a structured schedule table covering full 216-subject ingestion, distributed Fr&eacute;chet mean, and Rust vs. PySpark benchmarking.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">Verified</span></td>
+          </tr>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-indigo-700">11</td>
+            <td class="py-3 px-4 font-semibold">References (15&ndash;20 Citations)</td>
+            <td class="py-3 px-4 text-slate-600">Page 5, Section VII</td>
+            <td class="py-3 px-4 text-slate-700">Complete numbered IEEE bibliography of <strong>20 peer-reviewed references</strong> (<code class="text-xs">[1]</code>&ndash;<code class="text-xs">[20]</code>) with full DOIs, 17 of which are from 2021&ndash;2025.</td>
+            <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">20 Citations</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. PAGE-BY-PAGE WALKTHROUGH OF THE 5-PAGE IEEE REPORT -->
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">2. Page-by-Page Breakdown of the 5-Page IEEE PDF</h2>
+      <p class="text-sm text-slate-600 mt-1">
+        Here is how the manuscript is laid out across all five pages of <a href="Course_851_IEEE_5Page_Report.pdf" class="text-indigo-600 underline font-medium">Course_851_IEEE_5Page_Report.pdf</a>. Click any page card below to inspect its contents and talking points.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Page 1</span>
+          <span class="text-[11px] text-slate-500">Title + Sec I&ndash;II</span>
+        </div>
+        <h3 class="font-bold text-sm text-slate-900">Context &amp; Literature</h3>
+        <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+          <li>IEEE Title &amp; Solo Submission Header</li>
+          <li>Abstract &amp; Index Terms</li>
+          <li><strong>Sec. I</strong>: Jungian Typology &amp; 4 V's of EEG Big Data</li>
+          <li><strong>Sec. II</strong>: Literature Review (2021&ndash;2025) &amp; 3 Gaps</li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Page 2</span>
+          <span class="text-[11px] text-slate-500">Flow Diagram + Sec III&ndash;IV</span>
+        </div>
+        <h3 class="font-bold text-sm text-slate-900">Architecture &amp; Math</h3>
+        <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+          <li><strong>System Flow Diagram</strong> (Stages 1&ndash;4)</li>
+          <li><strong>Sec. III</strong>: 4 Core Contributions</li>
+          <li><strong>Sec. IV</strong>: Methodology (BIDS, Broadcast FIR, Welch PSD, Ledoit-Wolf SPD)</li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Page 3</span>
+          <span class="text-[11px] text-slate-500">Sec V + Table I + Fig 1</span>
+        </div>
+        <h3 class="font-bold text-sm text-slate-900">Cluster Scaling Results</h3>
+        <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+          <li><strong>Sec. V</strong>: Preliminary Results Narrative</li>
+          <li><strong>Table I</strong>: 1, 2, 3 Worker Scaling &amp; Stage Latency</li>
+          <li><strong>Figure 1</strong>: Speedup $S(N)$ &amp; Spark DAG Breakdown</li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Page 4</span>
+          <span class="text-[11px] text-slate-500">Table II + Fig 2 + Sec VI</span>
+        </div>
+        <h3 class="font-bold text-sm text-slate-900">MLlib &amp; Future Work</h3>
+        <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+          <li><strong>Table II</strong>: Subject-Wise MLlib Classification</li>
+          <li><strong>Figure 2</strong>: FAA/TBR Biomarkers &amp; ROC Curves</li>
+          <li><strong>Sec. VI</strong>: Future Work &amp; Milestones M1&ndash;M5</li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Page 5</span>
+          <span class="text-[11px] text-slate-500">Sec VII References</span>
+        </div>
+        <h3 class="font-bold text-sm text-slate-900">IEEE Bibliography</h3>
+        <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+          <li><strong>Sec. VII</strong>: 20 Numbered Citations <code class="text-[11px]">[1]</code>&ndash;<code class="text-[11px]">[20]</code></li>
+          <li>17/20 (85%) from 2021&ndash;2025</li>
+          <li>3 Foundational Anchors (LEMON, Spark, Riemannian BCI)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Embedded Visual Gallery of the Figures Included in the Report -->
+    <div class="space-y-4 pt-4 border-t border-slate-100">
+      <h3 class="text-base font-bold text-slate-900">Embedded Figures &amp; Tables Featured in the Paper</h3>
+      <div class="grid grid-cols-1 gap-6">
+        <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Computational Flow Diagram (Page 2 Top &bull; Element 7)</span>
+            <a href="artifacts/fig_flow_diagram.png" target="_blank" class="text-xs text-indigo-600 hover:underline">Open Full Resolution (300 DPI) &rarr;</a>
+          </div>
+          <img src="artifacts/fig_flow_diagram.png" alt="Computational Flow Diagram" class="w-full rounded-lg border border-slate-200 bg-white p-2" />
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Figure 1: Multi-Node Cluster Scaling (Page 3 &bull; Element 9)</span>
+              <a href="artifacts/fig1_scaling_speedup.png" target="_blank" class="text-xs text-indigo-600 hover:underline">Open PNG &rarr;</a>
+            </div>
+            <img src="artifacts/fig1_scaling_speedup.png" alt="Figure 1 Multi-Node Scaling Speedup" class="w-full rounded-lg border border-slate-200 bg-white p-2" />
+            <p class="text-xs text-slate-600">
+              Demonstrates horizontal speedup $S(2)=1.70\times$ ($85.0\%$ efficiency) and $S(3)=2.23\times$ ($74.3\%$ efficiency), reducing total pipeline runtime from $25.62\text{ s}$ (1 worker) to $11.49\text{ s}$ (3 workers).
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Figure 2: Neuro-Biomarkers &amp; ROC Curves (Page 4 &bull; Element 9)</span>
+              <a href="artifacts/fig2_biomarker_roc.png" target="_blank" class="text-xs text-indigo-600 hover:underline">Open PNG &rarr;</a>
+            </div>
+            <img src="artifacts/fig2_biomarker_roc.png" alt="Figure 2 Biomarker Distributions and ROC Curves" class="w-full rounded-lg border border-slate-200 bg-white p-2" />
+            <p class="text-xs text-slate-600">
+              Shows resting-state Frontal Alpha Asymmetry ($\text{FAA} = \ln P_\alpha(\text{F4}) - \ln P_\alpha(\text{F3})$) and Theta/Beta Ratio ($\text{TBR}$) separation alongside 6-fold Subject-Wise Cross-Validated ROC curves.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TECHNICAL DEEP DIVE (SEARCH-ACCESSIBLE ACCORDIONS) -->
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">3. Technical Deep Dive: How the Codebase Generates the Paper</h2>
+      <p class="text-sm text-slate-600 mt-1">
+        Expand any section below (or use your browser's native <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border border-slate-300 rounded">Cmd+F</kbd> search) to inspect the mathematical invariants, Apache Spark optimizations, and domain modules powering the report.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-5" open>
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Stage 1 &amp; Privacy Guard: MPI-Leipzig LEMON (ds000221) &amp; Simulated Edge Resource Caps</span>
+          <span class="text-xs font-semibold text-indigo-600">src/domains/guard &amp; src/domains/gateways</span>
+        </summary>
+        <div class="mt-3 text-xs md:text-sm text-slate-700 space-y-2 border-t border-slate-200 pt-3">
+          <p>
+            Instead of using physical Raspberry Pi boards, we simulate a resource-constrained multi-node edge cluster using <code class="bg-white px-1.5 py-0.5 rounded border">docker-compose.yml</code> (1 Spark Master + 3 Spark Workers capped at <strong>2 vCPUs and 2 GB RAM per node</strong>) and <code class="bg-white px-1.5 py-0.5 rounded border">LocalSparkGateway</code>.
+          </p>
+          <p>
+            <strong>Biometric Sovereignty Guard (<code class="text-xs">ExperimentPolicyGuard</code>)</strong>: Verifies that all storage URIs remain strictly local/air-gapped, enforces BIDS pseudonymization (<code class="text-xs">^sub-[0-9]{6}$</code>), and blocks execution if worker allocations exceed edge limits ($\le 2048\text{ MB}$ RAM, $\le 4$ vCPUs).
+          </p>
+        </div>
+      </details>
+
+      <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Stage 2 &amp; Stage 3: Broadcast Zero-Phase Butterworth DSP &amp; Ledoit-Wolf Riemannian Tangent Space</span>
+          <span class="text-xs font-semibold text-indigo-600">src/domains/dsp &amp; src/domains/riemannian</span>
+        </summary>
+        <div class="mt-3 text-xs md:text-sm text-slate-700 space-y-2 border-t border-slate-200 pt-3">
+          <p>
+            <strong>Broadcast Filter Optimization (<code class="text-xs">DspModule</code>)</strong>: Second-order section (SOS) filter coefficients for the 4th-order Butterworth bandpass ($0.5\text{–}45.0\text{ Hz}$) and $50\text{ Hz}$ IIR notch filter ($Q=30$) are computed once on the Spark driver and distributed via <code class="bg-white px-1.5 py-0.5 rounded border">sc.broadcast()</code>. Inside <code class="bg-white px-1.5 py-0.5 rounded border">RDD.mapPartitions()</code>, each 62-channel recording undergoes Common Average Referencing (CAR), zero-phase filtering (<code class="text-xs">sosfiltfilt</code>), segmentation into $2.0\text{ s}$ ($500$-sample) windows with $50\%$ overlap, artifact gating ($>250\ \mu\text{V}$), and Welch PSD integration across 5 canonical bands ($310$ band features + $\text{FAA}$ + $\text{TBR} = 312$ spectral features).
+          </p>
+          <p>
+            <strong>Regularized SPD Manifold Mapping (<code class="text-xs">RiemannianModule</code>)</strong>: To prevent singular covariance matrices on short $500$-sample windows across $C=62$ channels, analytical Ledoit-Wolf shrinkage $\hat{\Sigma}_w = (1-\lambda)\mathbf{S}_w + \lambda \frac{\operatorname{Tr}(\mathbf{S}_w)}{62}\mathbf{I}_{62}$ enforces $\lambda_{\min}(\hat{\Sigma}_w) \ge 10^{-5} > 0$. Matrices are projected onto the Log-Euclidean tangent space via eigendecomposition $\log(\hat{\Sigma}_w) = \mathbf{U}\operatorname{diag}(\ln \lambda_1, \dots, \ln \lambda_{62})\mathbf{U}^\top$ with $\sqrt{2}$ off-diagonal scaling, yielding $62(63)/2 = 1,953$ tangent features ($2,265$ total fused features per window).
+          </p>
+        </div>
+      </details>
+
+      <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Stage 4: Snappy Parquet Feature Store &amp; Leakage-Free Subject-Wise Spark MLlib Evaluation</span>
+          <span class="text-xs font-semibold text-indigo-600">src/domains/mllib</span>
+        </summary>
+        <div class="mt-3 text-xs md:text-sm text-slate-700 space-y-2 border-t border-slate-200 pt-3">
+          <p>
+            <strong>Why Subject-Wise Splitting Matters (Addressing Literature Gap 2)</strong>: Adjacent $2.0\text{ s}$ EEG windows from the same subject share strong autocorrelation and static skull conductivity. Random window-level cross-validation leaks subject identity across train and test sets. Our <code class="bg-white px-1.5 py-0.5 rounded border">MllibClassifierModule</code> partitions folds strictly by <code class="text-xs">subject_id</code> ($\mathcal{S}_{\text{train}}^{(k)} \cap \mathcal{S}_{\text{val}}^{(k)} = \emptyset$), verified before every Spark MLlib <code class="text-xs">Pipeline.fit()</code> call.
+          </p>
+          <p>
+            <strong>JVM Memory Optimization</strong>: Standardized $2,265$-dimensional vectors are passed directly to L-BFGS <code class="text-xs">LogisticRegression</code> in $O(D)$ memory (avoiding dense $2265 \times 2265$ Gram matrix OOMs in Spark's <code class="text-xs">RowMatrix</code>), while tree ensembles (<code class="text-xs">RandomForestClassifier</code>, <code class="text-xs">GBTClassifier</code>) operate on a curated $64$-feature spectral + Riemannian frontal-parietal subspace via <code class="text-xs">VectorSlicer</code>.
+          </p>
+        </div>
+      </details>
+
+      <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Reproducibility Commands: Running the Pipeline, Anchor Tests &amp; PDF Compiler</span>
+          <span class="text-xs font-semibold text-indigo-600">scripts/* &amp; tests/anchor/*</span>
+        </summary>
+        <div class="mt-3 text-xs md:text-sm text-slate-700 space-y-3 border-t border-slate-200 pt-3">
+          <p>All commands run inside the project's configured Python 3.12 + PySpark 4.2.0 virtual environment (<code class="text-xs">.venv</code>):</p>
+          <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg overflow-x-auto text-xs leading-relaxed"><code># 1. Run the 10 Pillar-8 Anchor Tests &amp; Verify &ge;85% Domain Coverage (28s)
+PYTHONPATH=. .venv/bin/pytest tests/anchor/ --cov=src/domains --cov-report=term-missing
+
+# 2. Execute Multi-Node Simulated Spark Cluster Benchmark (1, 2, 3 Workers)
+PYTHONPATH=. .venv/bin/python scripts/run_cluster_pipeline.py
+
+# 3. Compile 300-DPI Figures + 5-Page IEEE HTML, Markdown, and PDF Report
+PYTHONPATH=. .venv/bin/python scripts/compile_ieee_report.py</code></pre>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 5. FINAL SUBMISSION CHECKLIST -->
+  <section class="bg-indigo-950 text-white rounded-2xl shadow-sm p-8 space-y-4">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold">4. Ready-to-Submit Checklist for Course 851</h2>
+        <p class="text-indigo-200 text-sm mt-1">
+          Everything is generated, verified, and ready for upload to your course submission portal.
+        </p>
+      </div>
+      <a href="Course_851_IEEE_5Page_Report.pdf" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white text-indigo-950 font-bold text-sm hover:bg-indigo-50 transition shrink-0">
+        Open Final 5-Page PDF &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+      <div class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-4 space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Step 1 &bull; Primary PDF Upload</div>
+        <div class="font-semibold text-sm">Upload <code class="text-xs bg-indigo-950 px-1.5 py-0.5 rounded">Course_851_IEEE_5Page_Report.pdf</code></div>
+        <p class="text-xs text-indigo-200">Submit the 5-page IEEE PDF directly as Team Lead &amp; Sole Author (no secondary partner document needed).</p>
+      </div>
+      <div class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-4 space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Step 2 &bull; Cloud / Google Doc Link</div>
+        <div class="font-semibold text-sm">Share or Export Google Doc (Optional)</div>
+        <p class="text-xs text-indigo-200">Your cloud manuscript is saved in Google Drive via MCP and can be shared or exported at any time.</p>
+      </div>
+      <div class="bg-indigo-900/60 border border-indigo-800 rounded-xl p-4 space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Step 3 &bull; Live Code &amp; Benchmarks</div>
+        <div class="font-semibold text-sm">Reproducible PySpark 4.2.0 Pipeline</div>
+        <p class="text-xs text-indigo-200">All empirical tables and figures are backed by <code class="text-xs bg-indigo-950 px-1.5 py-0.5 rounded">artifacts/benchmark_audit_log.json</code> and 10 passing anchor tests.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

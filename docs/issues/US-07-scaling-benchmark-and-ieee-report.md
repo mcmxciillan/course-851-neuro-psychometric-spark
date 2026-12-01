@@ -1,0 +1,7 @@
+### US-07: Multi-Node Scaling Benchmark, Headless Report State Model & 5-Page IEEE PDF Compiler
+**As a** Team Lead & Sole Author | **I want to** benchmark pipeline execution across 1, 2, and 3 simulated Spark worker nodes and compile the results into a 5-page IEEE Two-Column PDF report (with 2 Figures, 2 Tables, and 20 references) | **So that** the Course 851 deliverable is backed by authentic distributed execution metrics and ready for submission.
+
+#### Acceptance Criteria:
+- [ ] **AC-1**: Given benchmark runs across $N \in \{1, 2, 3\}$ simulated Spark worker configurations, When `BenchmarkReportStateModel.compute_scaling_metrics()` runs, Then it calculates horizontal speedup $S(N) = T_1/T_N$, parallel efficiency $E(N)$, and stage-wise latencies, and renders high-resolution publication charts (`fig1_scaling_speedup.png`, `fig2_biomarker_roc.png`).
+- [ ] **AC-2**: Given the 11 required report sections, When `test_report_completeness.py` validates the report state model, Then it verifies the presence of the custom title, solo Team Lead attribution, Computational Flow Diagram, 2 Figures, 2 Tables, Future Timeline, and 20 references with $\ge 80\%$ (85%) published in 2021–2025.
+- [ ] **AC-3**: Given `scripts/compile_ieee_report.py` (<30 lines) is executed, When `ReportPublicationGateway` renders the IEEE Two-Column document, Then it produces an exact 5-page PDF (`Course_851_IEEE_5Page_Report.pdf`) and exports a clean Google Docs-compatible document.

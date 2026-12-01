@@ -1,0 +1,7 @@
+### US-16: Final 5-Page IEEE Report Update, Interactive HTML Showcase & >=90% Anchor Gate
+**As the** Team Lead & Sole Author | **I want to** compile updated 300-DPI figures (including scalp topomaps and PySpark-vs-Rust trade-off curves), regenerate the 5-page IEEE PDF, build a client-side filterable HTML showcase (`course-851-interactive-showcase.html`), and enforce a $\ge 90\%$ Pillar 8 Anchor Test bar | **So that** the final Course 851 submission is reproducible in one command and interactively explorable.
+
+#### Acceptance Criteria:
+- [ ] **AC-1**: Given `scripts/compile_ieee_report.py` (<30 lines) executes, When `InteractiveShowcaseStateModel` and `ReportPublicationGateway` run, Then both the exact 5-page `Course_851_IEEE_5Page_Report.pdf` and `course-851-interactive-showcase.html` (supporting instant client-side filtering by Trait `E/I, T/F, N/S`, Condition `EC/EO`, and Modality) are generated cleanly.
+- [ ] **AC-2**: Given hidden/collapsible sections in `course-851-interactive-showcase.html`, When rendered in browser, Then native `<details>` / `hidden="until-found"` patterns preserve full `Cmd+F` find-in-page accessibility with zero backend dependency.
+- [ ] **AC-3**: Given `PYTHONPATH=. .venv/bin/pytest tests/anchor/ --cov=src/domains --cov-fail-under=90` runs, When all 5 anchor test modules execute, Then 100% pass with $\ge 90\%$ domain coverage, `<30` line CLI scripts, and zero circular imports.

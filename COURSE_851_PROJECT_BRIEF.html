@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Course 851 Project Brief — PySpark EEG Analytics</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: #2d3748;
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .header {
+      border-bottom: 2px solid #3182ce;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    h1 { color: #1a365d; font-size: 20pt; margin: 0 0 6px 0; }
+    .subtitle { font-size: 11pt; color: #4a5568; }
+    .card {
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #3182ce;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+    }
+    .card h3 { margin-top: 0; color: #2b6cb0; font-size: 12pt; margin-bottom: 6px; }
+    ul { margin: 6px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; font-size: 10.5pt; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    .grid-item { background: #edf2f7; border-radius: 6px; padding: 12px; font-size: 10pt; }
+    .grid-item strong { color: #2b6cb0; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Project Overview: Distributed EEG Brainwave Analytics</h1>
+    <div class="subtitle"><strong>Course:</strong> Big Data Analytics (851) &nbsp;|&nbsp; <strong>Author:</strong> Corey McMillan &nbsp;|&nbsp; <strong>Architecture:</strong> 3-Node Raspberry Pi 5 Cluster</div>
+  </div>
+
+  <div class="card">
+    <h3>The Big Picture</h3>
+    <p style="margin: 0; font-size: 11pt;">
+      Can we predict whether someone is an <strong>Introvert or an Extravert</strong> by analyzing their resting brainwaves using a distributed edge cluster? This project builds a distributed <strong>Apache Spark (PySpark)</strong> pipeline deployed across an <strong>optimized 3-node Raspberry Pi 5 cluster (12 ARM Cortex-A76 cores)</strong> to process &gt;35 GB of clinical EEG data, while benchmarking against our compiled pure Rust engine to validate a mobile-friendly architecture for an upcoming PhD thesis (<em>Mandalauraux</em>).
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="grid-item">
+      <strong>🧠 The Big Data Problem</strong>
+      <ul>
+        <li>216 human participants</li>
+        <li>62 simultaneous brainwave channels</li>
+        <li>&gt; 3.2 billion data points (~35 GB raw)</li>
+        <li>Quadratic spatial covariance ($62 \times 62$ tensors)</li>
+      </ul>
+    </div>
+    <div class="grid-item">
+      <strong>⚙️ Asymmetric 3-Node Architecture</strong>
+      <ul>
+        <li><strong>Node 1 (Master):</strong> Pi 5 (4GB RAM, NVMe M.2 SSD)</li>
+        <li><strong>Nodes 2 &amp; 3 (Workers):</strong> 2x Pi 5 (1GB RAM each)</li>
+        <li><strong>Silicon:</strong> 12x ARM Cortex-A76 cores @ 2.4 GHz</li>
+        <li><strong>Engine:</strong> PySpark + Rust NEON SIMD Benchmark</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The Dataset & Ground Truth</h3>
+    <ul>
+      <li><strong>Dataset:</strong> MPI-Leipzig LEMON Dataset (Public on OpenNeuro <code>ds000221</code>; Max Planck Institute).</li>
+      <li><strong>Signals:</strong> 16-minute continuous 62-channel resting-state EEG recordings.</li>
+      <li><strong>Labels:</strong> Validated NEO-FFI Big Five personality test scores divided at the median into two balanced groups:
+        <ul>
+          <li><strong>Class 0 (Introverts):</strong> Below-median extraversion score.</li>
+          <li><strong>Class 1 (Extraverts):</strong> At or above-median extraversion score.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>How the Distributed Pipeline Works</h3>
+    <ol style="margin: 6px 0; padding-left: 20px; font-size: 10.5pt;">
+      <li><strong>Decoupled Dispatch:</strong> Master node partitions 216 subject EEG files and streams tasks to the 2 dedicated workers over Gigabit Ethernet.</li>
+      <li><strong>Clean & Slice:</strong> Worker nodes filter electrical noise (0.5–45 Hz) and slice signals into 2-second windows without garbage collection jitter.</li>
+      <li><strong>Extract Features:</strong> Computes <em>Frontal Alpha Asymmetry</em> (FAA) and $62 \times 62$ Riemannian covariance matrices.</li>
+      <li><strong>Classify & Benchmark:</strong> Spark MLlib trains classifiers (Logistic Regression, Random Forest) to predict Introvert vs. Extravert, and benchmarks against our compiled pure Rust streaming engine.</li>
+    </ol>
+  </div>
+
+  <div class="grid">
+    <div class="grid-item">
+      <strong>🎯 Target ML Accuracy</strong>
+      <p style="margin: 4px 0;">Achieve <strong>ROC-AUC &ge; 0.75</strong> and <strong>&ge; 70% accuracy</strong> separating Introverts from Extraverts using frontal brainwave asymmetry.</p>
+    </div>
+    <div class="grid-item">
+      <strong>⚡ Target Big Data Speedup</strong>
+      <p style="margin: 4px 0;">Achieve a <strong>&ge; 1.75&times; parallel speedup</strong> running across 2 dedicated worker nodes (8 cores) decoupled from master operations.</p>
+    </div>
+  </div>
+
+</body>
+</html>

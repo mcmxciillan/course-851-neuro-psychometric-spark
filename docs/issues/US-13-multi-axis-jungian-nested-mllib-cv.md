@@ -1,0 +1,7 @@
+### US-13: Multi-Axis Jungian Typology Decoding, Nested Subject-Wise CV & Subject Aggregation
+**As a** Computational Psychologist | **I want to** decode Jungian Extraversion/Introversion (`E/I`), Thinking/Feeling (`T/F` via Agreeableness), Intuition/Sensing (`N/S` via Openness), and continuous `BIS/BAS` motivation scores using Nested Subject-Wise Cross-Validation and subject-level probability aggregation | **So that** we evaluate trait generalizability across the full Jungian behavioral spectrum without hyperparameter tuning leakage.
+
+#### Acceptance Criteria:
+- [ ] **AC-1**: Given the condition-partitioned Parquet feature store, When `MllibClassifierModule.evaluate_nested_subject_cv()` runs ($K_{\text{outer}}=10$, $K_{\text{inner}}=3$), Then inner hyperparameter grids tune regularization/tree depth strictly within outer training subjects and report both window-level and subject-aggregated (`mean_prob` across all windows of subject $s_i$) ROC-AUC, Balanced Accuracy, and F1.
+- [ ] **AC-2**: Given any outer/inner split pair, When `SubjectLeakageGuard` inspects `subject_id` sets, Then $\mathcal{S}_{\text{inner-train}} \cap \mathcal{S}_{\text{inner-val}} = \emptyset$ and $(\mathcal{S}_{\text{inner-train}} \cup \mathcal{S}_{\text{inner-val}}) \cap \mathcal{S}_{\text{outer-test}} = \emptyset$, raising `SubjectLeakageError` on any violation.
+- [ ] **AC-3**: Given continuous `BIS` and `BAS` scores, When evaluated via nested Ridge/ElasticNet Spark MLlib regression, Then out-of-subject Pearson $r$ and RMSE are recorded into `BenchmarkReportStateModel`.

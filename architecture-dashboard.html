@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course 851 Big Data EEG Analytics — Greenfield Architecture v2.0 &amp; Full Roadmap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      securityLevel: 'loose',
+      flowchart: { htmlLabels: true, curve: 'basis' }
+    });
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 p-6 md:p-10 max-w-7xl mx-auto space-y-10 font-sans">
+
+  <!-- 1. EXECUTIVE SUMMARY HEADER -->
+  <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-slate-100 pb-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold uppercase tracking-wider">
+          Greenfield Architecture Blueprint v2.0 &bull; Course 851 Big Data Analytics
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+          Distributed Neuro-Psychometric Big Data Analytics (Phases 1&ndash;5)
+        </h1>
+        <p class="text-slate-600 text-sm md:text-base max-w-4xl leading-relaxed">
+          Plain-English blueprint for scaling our completed Phase 1 prototype (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">US-01</code>&ndash;<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">US-07</code>) into the full production Apache Spark + comparative Rust edge system (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">US-08</code>&ndash;<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">US-16</code>) on real MPI-Leipzig LEMON (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">ds000221</code>) 62-channel brainwave recordings.
+        </p>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-xl p-5 min-w-[260px] shrink-0 space-y-1.5">
+        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Team Lead &amp; Sole Author</div>
+        <div class="text-lg font-bold">Corey McMillan</div>
+        <div class="text-xs text-indigo-300">Pacing: Phase-by-Phase (Starting Phase 2)</div>
+        <div class="pt-1 flex items-center gap-2 text-xs text-amber-300 font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+          Gate 2: Waiting for "Proceed"
+        </div>
+      </div>
+    </div>
+
+    <!-- Executive Scorecard -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-medium text-slate-500 uppercase">Deep Subsystems</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1">6 + Rust</div>
+        <div class="text-xs text-slate-600 mt-1"><code class="text-[11px]">src/domains/*</code> + crate</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-medium text-slate-500 uppercase">User Stories</div>
+        <div class="text-2xl font-bold text-indigo-600 mt-1">16 Slices</div>
+        <div class="text-xs text-slate-600 mt-1">7 Done &bull; 9 New (<code class="text-[11px]">US-08..16</code>)</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-medium text-slate-500 uppercase">Local Data Cap</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1">48 Subj</div>
+        <div class="text-xs text-slate-600 mt-1">~6 GB default (up to 216)</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-medium text-slate-500 uppercase">Cluster Modes</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1">Dual</div>
+        <div class="text-xs text-slate-600 mt-1">Docker 1M+3W &amp; Local Sim</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-medium text-slate-500 uppercase">CLI Entrypoints</div>
+        <div class="text-2xl font-bold text-slate-900 mt-1">&lt;30 Lines</div>
+        <div class="text-xs text-slate-600 mt-1">4 Thin Scripts, 0 Raw I/O</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+        <div class="text-xs font-medium text-slate-500 uppercase">Anchor Quality Bar</div>
+        <div class="text-2xl font-bold text-emerald-600 mt-1">&ge;90% Cov</div>
+        <div class="text-xs text-slate-600 mt-1">0 Subject/Manifold Leakage</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. BEFORE VS. AFTER ARCHITECTURE BLUEPRINTS -->
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">1. Before vs. After Architecture Blueprints</h2>
+      <p class="text-sm text-slate-600 mt-1">
+        How we prevent memory crashes, accidental internet traffic during brainwave processing, and train/test data leakage as we scale to real OpenNeuro files.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- SHALLOW / BEFORE -->
+      <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-rose-100 text-rose-800">
+            Shallow / Tangled Pipeline (Avoided)
+          </span>
+          <span class="text-xs text-rose-700 font-medium">Driver OOM &amp; Hidden Leakage</span>
+        </div>
+        <p class="text-xs text-slate-700">
+          One script downloads files mid-job, loads 35 GB of brainwaves into one machine's memory, averages brain matrices across test subjects before splitting, and re-runs slow signal filters 10 times during cross-validation.
+        </p>
+        <div class="bg-white rounded-lg p-3 border border-rose-100 overflow-x-auto">
+          <pre class="mermaid">
+flowchart TD
+    A["Single Big Script"] --> B["Downloads 35 GB Inside Compute Job (Breaks Air-Gap)"]
+    A --> C["Loads All Raw EEG into Driver RAM (Crashes Memory)"]
+    A --> D["Computes Global Matrix Average Before Train/Test Split (Leaks Data)"]
+    A --> E["Re-runs Slow Signal Filtering on Every CV Fold (10x Slower)"]
+    A --> F["Static Hardcoded Charts (No Filtering by Trait or Condition)"]
+          </pre>
+        </div>
+      </div>
+
+      <!-- DEEP / AFTER -->
+      <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-emerald-100 text-emerald-800">
+            5-Tier Deep Seam Architecture (v2.0)
+          </span>
+          <span class="text-xs text-emerald-700 font-medium">Flat &lt;2 GB Driver &bull; Zero Leakage</span>
+        </div>
+        <p class="text-xs text-slate-700">
+          Downloads run in a separate allowlisted tool, Spark workers stream binary files lazily, cleaned matrices are saved once to Parquet, and geometric centering happens strictly inside each training fold.
+        </p>
+        <div class="bg-white rounded-lg p-3 border border-emerald-100 overflow-x-auto">
+          <pre class="mermaid">
+flowchart TD
+    T1["1. Thin CLI Scripts (<30 lines)<br/>fetch_lemon_cohort | run_cluster_pipeline | run_edge_comparison | compile_ieee_report"]
+    T2["2. Dual Policy Guard (src/domains/guard/)<br/>Allowlisted Download Mode vs. 100% Air-Gapped Compute Mode"]
+    T3["3. Deep Domain Modules (src/domains/{dsp, riemannian, mllib}/)<br/>Blink/ASR Cleaning + 1/f PSD + Microstates | Per-Fold Fréchet Mean | Nested CV"]
+    T4["4. Dedicated Gateways + Test Fakes (src/domains/gateways/)<br/>Lazy BIDS Binary Reader | Dual Docker/Local Spark | Pure-Rust Runner"]
+    T5["5. Pure Report & Showcase Models (src/domains/reporting/)<br/>5-Page IEEE PDF + Filterable Interactive HTML Showcase"]
+
+    T1 --> T2
+    T2 --> T3
+    T3 --> T4
+    T3 --> T5
+          </pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PLAIN-ENGLISH DOMAIN SUBSYSTEM CARDS -->
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">2. Plain-English Domain Subsystems &amp; Public Seams</h2>
+      <p class="text-sm text-slate-600 mt-1">
+        Each subsystem hides complex math, file formats, and cluster wiring behind a small, predictable interface.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Card 1: Dual Policy Guard -->
+      <div class="rounded-xl border border-slate-200 p-6 space-y-3 bg-slate-50/50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">1. Dual Security &amp; Resource Guard</h3>
+          <code class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">src/domains/guard/</code>
+        </div>
+        <div class="text-xs md:text-sm space-y-2 text-slate-700">
+          <p><strong>What is the problem?</strong> We need internet access to download public OpenNeuro brainwave files once, but we must guarantee zero internet access while analyzing sensitive biometric brainwaves.</p>
+          <p><strong>How are we fixing it?</strong> Two separate security wrappers: <code class="text-xs bg-white px-1 rounded border">@require_ingest_allowlist_context</code> allows read-only downloads only from OpenNeuro/GWDG in the downloader script, while <code class="text-xs bg-white px-1 rounded border">@require_airgapped_compute_context</code> blocks all network URLs during Spark and Rust runs.</p>
+          <div>
+            <strong>Why this helps:</strong>
+            <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-0.5">
+              <li>Zero accidental cloud data leaks</li>
+              <li>Enforces 2 CPU / 2 GB worker caps</li>
+              <li>Blocks un-anonymized subject IDs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: LEMON BIDS Gateway -->
+      <div class="rounded-xl border border-slate-200 p-6 space-y-3 bg-slate-50/50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">2. Lazy OpenNeuro BIDS Reader &amp; Audit Manifest</h3>
+          <code class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">src/domains/gateways/lemon_gateway.py</code>
+        </div>
+        <div class="text-xs md:text-sm space-y-2 text-slate-700">
+          <p><strong>What is the problem?</strong> Loading dozens of 62-channel recordings at once crashes the main computer's RAM, and some LEMON subjects have missing personality scores or incomplete recordings.</p>
+          <p><strong>How are we fixing it?</strong> <code class="text-xs bg-white px-1 rounded border">LemonDatasetGateway</code> downloads up to 48 subjects (~6 GB) by default, logs skipped incomplete subjects into <code class="text-xs bg-white px-1 rounded border">ingestion_manifest.json</code>, and hands tiny file pointers to Spark workers so each worker reads binary files lazily.</p>
+          <div>
+            <strong>Why this helps:</strong>
+            <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-0.5">
+              <li>Keeps driver memory under 2 GB</li>
+              <li>Clear audit log of skipped subjects</li>
+              <li>Never mixes fake data silently</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Signal Cleaning, 1/f PSD & Microstates -->
+      <div class="rounded-xl border border-slate-200 p-6 space-y-3 bg-slate-50/50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">3. Blink Cleaning, 1/f Slope &amp; Brain Microstates</h3>
+          <code class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">src/domains/dsp/</code>
+        </div>
+        <div class="text-xs md:text-sm space-y-2 text-slate-700">
+          <p><strong>What is the problem?</strong> Eye blinks, jaw clenches, and natural aging shifts in overall brainwave slope can trick models into predicting noise instead of true personality traits.</p>
+          <p><strong>How are we fixing it?</strong> <code class="text-xs bg-white px-1 rounded border">DspModule</code> subtracts eye-blink signals (<code class="text-xs">VEOG</code>), repairs muscle spikes instead of throwing data away, separates true brain rhythms from background <code class="text-xs">1/f</code> slope, and tracks fast 4-state (<code class="text-xs">A&ndash;D</code>) cortical switching via <code class="text-xs bg-white px-1 rounded border">MicrostateAnalyzer</code>.</p>
+          <div>
+            <strong>Why this helps:</strong>
+            <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-0.5">
+              <li>Saves &gt;85% of recording windows</li>
+              <li>Removes age and blink bias</li>
+              <li>Broadcasts filters once per cluster</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Per-Fold Fréchet Alignment & Parquet Cache -->
+      <div class="rounded-xl border border-slate-200 p-6 space-y-3 bg-slate-50/50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">4. Per-Fold Matrix Centering &amp; Parquet Cache</h3>
+          <code class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">src/domains/riemannian/ &amp; mllib/</code>
+        </div>
+        <div class="text-xs md:text-sm space-y-2 text-slate-700">
+          <p><strong>What is the problem?</strong> Every person's skull thickness shifts their brainwave matrices, so matrices must be centered around a geometric average&mdash;but centering across everyone before splitting leaks test-set answers.</p>
+          <p><strong>How are we fixing it?</strong> <code class="text-xs bg-white px-1 rounded border">FeatureStoreRepository</code> saves regularized <code class="text-xs">61x61</code> matrices once to compressed Parquet partitioned by condition (<code class="text-xs">eyes_closed</code> / <code class="text-xs">eyes_open</code>), and <code class="text-xs bg-white px-1 rounded border">FrechetTangentEstimator</code> computes the geometric center strictly on each training fold.</p>
+          <div>
+            <strong>Why this helps:</strong>
+            <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-0.5">
+              <li>Zero validation-fold leakage</li>
+              <li>No repeated signal filtering</li>
+              <li>Aligns cross-subject skull differences</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Nested Multi-Trait MLlib & Permutations -->
+      <div class="rounded-xl border border-slate-200 p-6 space-y-3 bg-slate-50/50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">5. Multi-Trait Jungian Decoding &amp; Statistical Proof</h3>
+          <code class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">src/domains/mllib/</code>
+        </div>
+        <div class="text-xs md:text-sm space-y-2 text-slate-700">
+          <p><strong>What is the problem?</strong> Tuning model settings on validation folds inflates accuracy scores, and testing multiple personality traits increases false-positive luck.</p>
+          <p><strong>How are we fixing it?</strong> <code class="text-xs bg-white px-1 rounded border">MllibClassifierModule</code> runs nested Subject-Wise Cross-Validation across Extraversion (<code class="text-xs">E/I</code>), Thinking/Feeling (<code class="text-xs">T/F</code>), Intuition/Sensing (<code class="text-xs">N/S</code>), and <code class="text-xs">BIS/BAS</code>, backed by 1,000 subject-label shuffle tests with Holm-Bonferroni correction.</p>
+          <div>
+            <strong>Why this helps:</strong>
+            <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-0.5">
+              <li>Honest out-of-subject accuracy</li>
+              <li>Subject-level vote aggregation</li>
+              <li>Exact p-values against chance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Dual Spark + Rust Benchmark & Showcase -->
+      <div class="rounded-xl border border-slate-200 p-6 space-y-3 bg-slate-50/50">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900">6. PySpark vs. Rust Benchmark &amp; Interactive Showcase</h3>
+          <code class="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">benchmarks/rust_edge_node/ &amp; reporting/</code>
+        </div>
+        <div class="text-xs md:text-sm space-y-2 text-slate-700">
+          <p><strong>What is the problem?</strong> Course 851 requires distributed Apache Spark batch analytics, while your doctoral thesis targets ultra-low-memory Rust edge streaming&mdash;we need hard numbers comparing both.</p>
+          <p><strong>How are we fixing it?</strong> <code class="text-xs bg-white px-1 rounded border">RustEdgeBenchmarkGateway</code> runs identical brainwave math in a self-contained Rust crate alongside our 1&ndash;3 worker Docker Spark cluster, feeding both the 5-page IEEE PDF and an interactive HTML explorer.</p>
+          <div>
+            <strong>Why this helps:</strong>
+            <ul class="list-disc list-inside text-xs text-slate-600 mt-1 space-y-0.5">
+              <li>Proves exact Python/Rust math parity</li>
+              <li>Measures JVM vs. native memory</li>
+              <li>Instant browser trait/condition filters</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. PHASE-BY-PHASE EXECUTION ROADMAP & USER STORY EXPLORER -->
+  <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">3. User Story Explorer &amp; Phase-by-Phase Execution Plan</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          We will execute one phase at a time with milestone check-ins, starting with <strong>Phase 2 (<code class="text-xs">US-08</code> &amp; <code class="text-xs">US-09</code>)</strong> as soon as you reply <em>"Proceed"</em>.
+        </p>
+      </div>
+      <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">
+        Cmd+F Searchable Disclosures
+      </span>
+    </div>
+
+    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 overflow-x-auto">
+      <pre class="mermaid">
+flowchart LR
+    P1["Phase 1 (DONE)<br/>US-01..US-07<br/>Baseline & 5-Page PDF"] --> P2["Phase 2 (NEXT)<br/>US-08 & US-09<br/>Real LEMON + ASR & 1/f"]
+    P2 --> P3["Phase 3<br/>US-10..US-12<br/>Docker Spark + Fréchet + Microstates"]
+    P3 --> P4["Phase 4<br/>US-13 & US-14<br/>Multi-Trait MLlib + Rust Benchmark"]
+    P4 --> P5["Phase 5<br/>US-15 & US-16<br/>Ablations + Final Showcase"]
+      </pre>
+    </div>
+
+    <div class="space-y-3">
+      <!-- Completed Phase 1 -->
+      <details class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
+        <summary class="cursor-pointer font-bold text-emerald-950 flex items-center justify-between">
+          <span>Phase 1 (Completed Baseline): US-01 through US-07 &mdash; Core 5-Tier Pipeline &amp; Preliminary 5-Page IEEE Report</span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-200 text-emerald-900">7/7 Done &bull; 86% Cov</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-emerald-200 text-xs md:text-sm text-slate-700 space-y-1.5">
+          <p>All 7 baseline vertical slices (<code class="text-xs">US-01</code> Spark Gateway, <code class="text-xs">US-02</code> Calibrated LEMON Gateway, <code class="text-xs">US-03</code> Broadcast Butterworth/Welch DSP, <code class="text-xs">US-04</code> Ledoit-Wolf SPD Tangent, <code class="text-xs">US-05</code> Snappy Parquet Store, <code class="text-xs">US-06</code> Subject-Wise MLlib CV, and <code class="text-xs">US-07</code> 5-Page IEEE Report) are implemented and passing 10/10 Anchor Tests.</p>
+        </div>
+      </details>
+
+      <!-- Phase 2: US-08 & US-09 -->
+      <details class="rounded-xl border-2 border-indigo-300 bg-indigo-50/30 p-5" open>
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Phase 2 (Immediate Next Milestone): US-08 &amp; US-09 &mdash; Real OpenNeuro LEMON Download &amp; Blink/ASR + 1/f Signal Cleaning</span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-indigo-600 text-white">Up Next</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-indigo-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-2">
+            <div class="font-bold text-indigo-700">US-08: Allowlisted OpenNeuro LEMON Waveform Ingestion</div>
+            <ul class="space-y-1 text-slate-700 list-disc list-inside text-xs">
+              <li><strong>AC-1</strong>: <code class="text-[11px]">scripts/fetch_lemon_cohort.py --max-subjects 48</code> (~6 GB default, up to 216) verifies SHA-256 checksums, parses binary <code class="text-[11px]">.vhdr/.vmrk/.eeg</code> &amp; <code class="text-[11px]">.set/.fdt</code> files + <code class="text-[11px]">S200/S210</code> markers, and emits lazy file descriptors.</li>
+              <li><strong>AC-2</strong>: Fails closed on network errors; logs incomplete subjects to <code class="text-[11px]">ingestion_manifest.json</code>; never uses synthetic fallback unless <code class="text-[11px]">--allow-synthetic-fallback</code> is passed.</li>
+              <li><strong>AC-3</strong>: <code class="text-[11px]">run_cluster_pipeline.py</code> remains 100% air-gapped and blocks any remote URI.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-2">
+            <div class="font-bold text-indigo-700">US-09: VEOG Blink Regression, ASR Repair &amp; 1/f PSD Split</div>
+            <ul class="space-y-1 text-slate-700 list-disc list-inside text-xs">
+              <li><strong>AC-1</strong>: Subtracts <code class="text-[11px]">VEOG</code> blink projections and repairs <code class="text-[11px]">&gt;20&sigma;</code> muscle spikes via sliding-window ASR before CAR, retaining <code class="text-[11px]">&gt;85%</code> of recording windows.</li>
+              <li><strong>AC-2</strong>: Separates background <code class="text-[11px]">1/f</code> slope (offset &amp; exponent) from flattened periodic rhythms and computes periodic Frontal Alpha Asymmetry (<code class="text-[11px]">FAA_periodic</code>).</li>
+              <li><strong>AC-3</strong>: Anchor test proves <code class="text-[11px]">&gt;20 dB</code> blink attenuation and <code class="text-[11px]">&lt;0.05</code> slope error on synthetic ground truth.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Phase 3: US-10, US-11, US-12 -->
+      <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Phase 3: US-10, US-11 &amp; US-12 &mdash; Dual-Mode Docker Spark Cluster, Per-Fold Fr&eacute;chet Mean &amp; Microstates A&ndash;D</span>
+          <span class="text-xs font-semibold text-slate-600">3 Stories</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-10: Networked Docker Spark + REST Telemetry</div>
+            <p class="text-slate-600">Builds <code class="text-[11px]">Dockerfile.spark-edge</code>, runs across 1&ndash;3 workers over TCP (<code class="text-[11px]">spark://spark-master:7077</code>), records shuffle/GC stats, and falls back to <code class="text-[11px]">LocalSparkGateway</code> when Docker is stopped.</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-11: Fold-Isolated Fr&eacute;chet Mean &amp; Parquet Cache</div>
+            <p class="text-slate-600">Caches <code class="text-[11px]">61x61</code> SPD upper-triangles in condition-partitioned Parquet and fits geometric whitening centers strictly inside each CV training fold via <code class="text-[11px]">RDD.treeAggregate</code>.</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-12: 4-State EEG Microstate (A&ndash;D) Transitions</div>
+            <p class="text-slate-600">Extracts GFP peaks, polarity-invariant <code class="text-[11px]">A, B, C, D</code> templates, coverage, duration, and <code class="text-[11px]">4x4</code> Markov switching probabilities per epoch.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Phase 4: US-13 & US-14 -->
+      <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Phase 4: US-13 &amp; US-14 &mdash; Multi-Axis Jungian Decoding (E/I, T/F, N/S, BIS/BAS) &amp; Pure-Rust Edge Benchmark</span>
+          <span class="text-xs font-semibold text-slate-600">2 Stories</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-13: Nested Subject-Wise CV &amp; Subject Voting</div>
+            <p class="text-slate-600">10-outer x 3-inner nested Subject-Wise CV across all 3 Jungian dichotomies and continuous BIS/BAS scores, reporting both window-level and subject-averaged predictions.</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-14: Self-Contained Rust vs. PySpark Edge Benchmark</div>
+            <p class="text-slate-600">Compiles <code class="text-[11px]">benchmarks/rust_edge_node</code>, verifies <code class="text-[11px]">&le;1e-5</code> numerical parity with Python, and benchmarks throughput, tail latency (<code class="text-[11px]">p99</code>), and peak RAM under identical 2 CPU / 2 GB limits.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Phase 5: US-15 & US-16 -->
+      <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-5">
+        <summary class="cursor-pointer font-bold text-slate-900 flex items-center justify-between">
+          <span>Phase 5: US-15 &amp; US-16 &mdash; 5-Modality Ablations, 1,000x Permutation Tests &amp; Final Interactive Showcase</span>
+          <span class="text-xs font-semibold text-slate-600">2 Stories</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-15: Modality Ablation Matrix &amp; Holm-Bonferroni Stats</div>
+            <p class="text-slate-600">Compares Band Power, Periodic/Aperiodic PSD, Microstates, Fr&eacute;chet SPD Tangent, and Full Fusion across Eyes-Closed vs. Eyes-Open with 1,000 subject-level label permutations.</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-slate-900">US-16: Final 5-Page IEEE PDF + Interactive HTML Showcase</div>
+            <p class="text-slate-600">Generates scalp topomaps, updates the 5-page IEEE PDF, builds <code class="text-[11px]">course-851-interactive-showcase.html</code> with instant client-side filters, and enforces <code class="text-[11px]">&ge;90%</code> Anchor Test coverage.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Big Data Analytics (Course 851) - Project Proposal</title>
+  <style>
+    @page { margin: 0.8in; size: letter; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      color: #1a202c;
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 20px;
+      background: #ffffff;
+    }
+    .header-box {
+      border-bottom: 3px solid #2b6cb0;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      color: #1a365d;
+      font-size: 20pt;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      line-height: 1.25;
+    }
+    .meta-line {
+      font-size: 10pt;
+      color: #4a5568;
+      margin: 3px 0;
+    }
+    h2 {
+      color: #2b6cb0;
+      font-size: 13pt;
+      font-weight: 700;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    h3 {
+      color: #2d3748;
+      font-size: 11pt;
+      font-weight: 600;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+    p, li {
+      font-size: 10pt;
+      text-align: justify;
+      color: #2d3748;
+    }
+    ul, ol {
+      margin-top: 6px;
+      margin-bottom: 12px;
+      padding-left: 24px;
+    }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e0;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: 700;
+    }
+    tr:nth-child(even) {
+      background-color: #f7fafc;
+    }
+    .callout {
+      background-color: #f0f9ff;
+      border-left: 4px solid #3182ce;
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout strong {
+      color: #2b6cb0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #edf2f7;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      color: #805ad5;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.5pt;
+      color: #a0aec0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <h1>Big Data Analytics (Course 851) — Project Proposal</h1>
+    <div class="meta-line"><strong>Project Title:</strong> Distributed EEG Signal Analytics and Binary Psychological Profile Classification using Apache Spark on an Optimized 3-Node Raspberry Pi 5 Cluster</div>
+    <div class="meta-line"><strong>Author:</strong> Corey McMillan &nbsp;|&nbsp; <strong>Course:</strong> Big Data Analytics (Course 851) — Doctoral Program</div>
+    <div class="meta-line"><strong>Textbook:</strong> <em>Large-Scale Data Analytics with Python and Spark</em> (Jeffrey Aven) &nbsp;|&nbsp; <strong>Overarching Thesis:</strong> Project Mandalauraux</div>
+  </div>
+
+  <h2>Executive Summary</h2>
+  <p>This doctoral project addresses an authentic big data analytics challenge in computational neuroscience and biometric psychology: <strong>the distributed processing of high-density continuous electroencephalography (EEG) data to classify human psychological profiles as defined by Carl G. Jung</strong>. Scalp EEG records continuous, multi-channel electrical oscillations across the cortex, generating billions of temporal data points characterized by low signal-to-noise ratios, non-stationary artifacts, and high spatial dimensionality ($O(C^2)$).</p>
+  <p>To analyze this biometric data at scale without relying on centralized cloud servers or proprietary BCI hardware, this project develops a purely data-driven, distributed big data analytics pipeline using <strong>Python and Apache Spark (PySpark 3.5+)</strong> deployed on an <strong>optimized 3-node Raspberry Pi 5 cluster (ARM64; 12 total Cortex-A76 cores @ 2.4 GHz)</strong>. The cluster is architected with a decoupled, asymmetric memory model: <strong>1x Raspberry Pi 5 (4GB)</strong> functions as the dedicated Master and Coordinator node with NVMe storage, while <strong>2x Raspberry Pi 5 (1GB)</strong> serve as dedicated compute workers, interconnected via an isolated Gigabit Ethernet network. The cluster ingests the open-source <strong>MPI-Leipzig Mind-Brain-Body (LEMON)</strong> dataset (216 complete 62-channel EEG sessions; ~35 GB raw data; &gt;3.2 billion data points) and frames a binary classification task to decode Jungian <strong>Extraversion versus Introversion</strong> (operationalized via a median-split on validated NEO-FFI psychometric scales).</p>
+  <p>Furthermore, to support the broader PhD thesis on real-time neuro-chromatic biofeedback (<em>Mandalauraux</em>) and future smartphone-connected headband devices, the project benchmarks the enterprise PySpark pipeline against our custom compiled <strong>Rust streaming engine (<code>mandalauraux-node</code>)</strong>. Operating on the same Raspberry Pi 5 hardware (which architecturally mirrors modern smartphone ARM Cortex-A76 silicon), this comparative study evaluates distributed horizontal scaling efficiency ($S(2) \ge 1.75\times$), memory residency (&lt;15 MB RSS), and deterministic real-time latency with ARM NEON SIMD acceleration.</p>
+
+  <h2>1. Identification of the Big Data Problem</h2>
+  <p>Classifying psychological traits from continuous neurophysiological time series exemplifies a classic Big Data challenge across the canonical Four V's:</p>
+  <ul>
+    <li><strong>Volume:</strong> High-density 62-channel EEG sampled at 250 Hz generates massive continuous multi-variate recordings. For 216 participants in the LEMON cohort, 16-minute sessions yield over <strong>3.2 billion discrete data points (~35 GB raw EEG)</strong>. When segmented into 2-second overlapping sliding windows (959 windows per subject; &gt;207,000 total epochs across the cohort), dynamic spatial covariance matrices expand the dataset into hundreds of millions of matrix feature elements ($O(C^2 \times N_{\text{windows}})$).</li>
+    <li><strong>Velocity:</strong> Continuous biometric data streams require high-throughput window ingestion, digital filtering, and distributed chunking across compute partitions without buffer exhaustion or pipeline stall.</li>
+    <li><strong>Variety:</strong> The analytical architecture must ingest and fuse unstructured continuous floating-point microvolt time series ($\mu\text{V}$), high-dimensional symmetric positive-definite (SPD) Riemannian covariance tensors, dynamic functional connectivity graphs, and structured tabular psychometric inventories (NEO-FFI, Cloninger TCI, BIS/BAS).</li>
+    <li><strong>Veracity:</strong> Scalp recordings suffer from non-stationary signal drift, subject-to-subject baseline variance, and high contamination from ocular (EOG), myogenic (EMG), and 50/60 Hz powerline artifacts, necessitating distributed statistical artifact cleaning and baseline standardization.</li>
+  </ul>
+  <p><strong>Course Project Scope:</strong> This project is strictly data-driven and offline. No physical BCI hardware is required. Pre-recorded, standardized clinical EEG files are ingested from high-speed NVMe storage on the primary node and processed across distributed partitions.</p>
+
+  <h2>2. Big Data Source & Phenotype Ground Truth</h2>
+  
+  <h3>2.1 Primary Open-Source Dataset: MPI-Leipzig LEMON</h3>
+  <p>The primary dataset selected for this study is the <strong>Mind-Brain-Body Leipzig Cohort for Mind-Body-Emotion Interactions (LEMON)</strong> dataset, published by the Max Planck Institute for Human Cognitive and Brain Sciences:</p>
+  <ul>
+    <li><strong>Accession Numbers:</strong> OpenNeuro <code>ds000221</code> &nbsp;|&nbsp; Direct GWDG FTP Archive (<code>https://ftp.gwdg.de/pub/misc/MPI-Leipzig_Mind-Brain-Body-LEMON/</code>)</li>
+    <li><strong>Primary Citation:</strong> Babayan et al. (2019), <em>Scientific Data</em>, 6:180308. DOI: <a href="https://doi.org/10.1038/sdata.2018.308">10.1038/sdata.2018.308</a></li>
+    <li><strong>Cohort Size:</strong> $N = 228$ total enrolled (216 complete valid EEG sessions: 153 young adults ages 20–35, 75 older adults ages 59–77).</li>
+    <li><strong>Electrode Montage:</strong> 62-channel ActiCAP active electrode system placed in standard international 10-10 coordinates.</li>
+    <li><strong>Protocol:</strong> Continuous 16-minute resting-state recording (alternating 60-second eyes-open and eyes-closed blocks).</li>
+    <li><strong>Sampling Rate & Volume:</strong> 2500 Hz native acquisition / 250 Hz BIDS-downsampled release (~35 GB uncompressed raw EEG).</li>
+  </ul>
+
+  <h3>2.2 Validated Psychological Phenotypes & Binary Label Formulation</h3>
+  <p>The LEMON archive includes comprehensive, validated psychological inventories collected from all participants. For this class project, psychological ground truth is derived from the <strong>NEO-FFI (NEO Five-Factor Inventory)</strong>, a 60-item psychometrically validated assessment of the Five-Factor Model of personality:</p>
+  <ul>
+    <li><strong>Extraversion Scale:</strong> Evaluates outward social engagement, assertiveness, positive emotionality, and behavioral approach motivation (directly corresponding to Carl Jung's Extraversion attitude type).</li>
+    <li><strong>Binary Classification Split:</strong> To formulate a rigorous machine learning target, a <strong>median-split</strong> across the cohort's NEO-FFI Extraversion scores establishes two balanced classes:
+      <ul>
+        <li><strong>Class 0 (Introvert):</strong> NEO-FFI Extraversion score &lt; median.</li>
+        <li><strong>Class 1 (Extravert):</strong> NEO-FFI Extraversion score &ge; median.</li>
+      </ul>
+    </li>
+    <li><strong>Secondary Validating Scales:</strong> Carver-White BIS/BAS (Behavioral Inhibition System / Behavioral Activation System) and Cloninger TCI ground-truth tables provide secondary behavioral correlation checks.</li>
+  </ul>
+
+  <h2>3. Compute Infrastructure: Optimized 3-Node Raspberry Pi 5 Cluster</h2>
+  <p>To demonstrate cost-effective, decentralized edge big data processing without cloud dependency, computation is distributed across an air-gapped, 3-node Raspberry Pi 5 cluster:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cluster Node</th>
+        <th>Hardware Specifications</th>
+        <th>Role & Allocated Resources</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Node 1 (Dedicated Master / Coordinator)</strong></td>
+        <td>Raspberry Pi 5 (Quad-Core ARM Cortex-A76 @ 2.4 GHz, 4GB LPDDR4X RAM, 512GB NVMe M.2 SSD storage)</td>
+        <td>Spark Master (<code>spark://192.168.42.10:7077</code>), PySpark Driver, Local BIDS Data Store, Rust Coordinator &amp; Web UI (<code>:8080</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Node 2 (Dedicated Compute Worker 1)</strong></td>
+        <td>Raspberry Pi 5 (Quad-Core ARM Cortex-A76 @ 2.4 GHz, 1GB LPDDR4X RAM, High-Speed MicroSD)</td>
+        <td>Spark Worker 1 (4 executor cores, 700MB allocated RAM), Rust Worker Daemon</td>
+      </tr>
+      <tr>
+        <td><strong>Node 3 (Dedicated Compute Worker 2)</strong></td>
+        <td>Raspberry Pi 5 (Quad-Core ARM Cortex-A76 @ 2.4 GHz, 1GB LPDDR4X RAM, High-Speed MicroSD)</td>
+        <td>Spark Worker 2 (4 executor cores, 700MB allocated RAM), Rust Worker Daemon</td>
+      </tr>
+      <tr>
+        <td><strong>Interconnect & Network</strong></td>
+        <td>Dedicated 5-port unmanaged Gigabit Ethernet Switch</td>
+        <td>Isolated private subnet (<code>192.168.42.0/24</code>), zero WAN uplink, 1 Gbps line speed for partition shuffling</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Decoupled Architecture & Cost Optimization:</strong> Node 1 acts exclusively as the cluster coordinator and storage master, ensuring disk I/O and web server operations never compete with worker nodes for CPU cycles. Furthermore, because our pure Rust engine requires &lt;15 MB RSS and zero GC, the 1GB workers ($45 each) provide over 900 MB of free buffer headroom while saving over $300 in hardware costs compared to higher-RAM variants.
+  </div>
+
+  <h2>4. Software Stack & Alignment with Course Textbook</h2>
+  <p>The implementation directly leverages the distributed computing paradigms taught in <em>Large-Scale Data Analytics with Python and Spark</em>:</p>
+  <ul>
+    <li><strong>Engine:</strong> Apache Spark 3.5+ running in Spark Standalone cluster mode on 64-bit Raspberry Pi OS (Debian Bookworm / Java 17).</li>
+    <li><strong>Distributed Signal Preprocessing (Spark Core):</strong> PySpark RDD <code>mapPartitions()</code> is utilized to execute embarrassingly parallel scientific Python functions (<code>scipy.signal</code>, <code>numpy</code>) across worker nodes:
+      <ol>
+        <li>Vectorized digital FIR bandpass filtering (0.5 Hz – 45.0 Hz) and 50/60 Hz notch filtering.</li>
+        <li>Rolling sliding-window segmentation into 2-second windows with 50% overlap (959 windows per 16-minute recording).</li>
+        <li>Computation of $62 \times 62$ channel sample covariance matrices and Welch Power Spectral Densities across standard clinical frequency bands (Delta, Theta, Alpha, Beta, Gamma).</li>
+      </ol>
+    </li>
+    <li><strong>Structured Feature Store (Spark SQL):</strong> Extracted window features are converted into a structured PySpark DataFrame containing:
+      <code>[subject_id, window_idx, faa, tbr, band_powers, covariance_vector, label]</code>
+      and persisted to distributed, columnar <strong>Apache Parquet</strong> stores.</li>
+    <li><strong>Distributed Machine Learning (Spark MLlib):</strong> Spark MLlib pipelines are constructed using:
+      <ul>
+        <li><code>VectorAssembler</code>: Concatenates spectral power densities, Frontal Alpha Asymmetry indices, and covariance features into a dense feature vector.</li>
+        <li><code>StandardScaler</code>: Normalizes feature distributions across workers.</li>
+        <li><code>LogisticRegression</code> &amp; <code>RandomForestClassifier</code>: Distributed estimators trained using 10-fold Subject-Wise Cross-Validation to prevent temporal data leakage.</li>
+        <li><code>BinaryClassificationEvaluator</code>: Measures area under the ROC curve (ROC-AUC) and Precision-Recall metrics.</li>
+      </ul>
+    </li>
+    <li><strong>Comparative Mobile Edge Engine (<code>mandalauraux-node</code>):</strong> Evaluated alongside PySpark, our pure Rust (2021 Edition) streaming engine utilizes hardware-accelerated ARM NEON SIMD auto-vectorization, zero-GC RAII memory management, Tokio async concurrency, and gRPC streaming chunks (&lt;15MB RSS, &lt;2% CPU duty cycle), demonstrating the ultra-low-power architecture required for mobile phone integration with wearable headbands.</li>
+  </ul>
+
+  <h2>5. Research Questions & Formal Hypotheses</h2>
+
+  <h3>5.1 Psychological / Domain Hypothesis ($H_{\text{Psych}}$) — Binary Classification</h3>
+  <p><strong>Research Question:</strong> Can Carl Jung's foundational Extraversion vs. Introversion dimension be accurately decoded as a binary classification problem from resting-state EEG biomarkers and spatial covariance features?</p>
+  <div class="callout">
+    <strong>Formal Hypothesis ($H_1$):</strong><br>
+    Participants belonging to the <strong>Extravert</strong> class (NEO-FFI Extraversion &ge; median) will exhibit significantly elevated resting-state <strong>Frontal Alpha Asymmetry</strong> ($\text{FAA} = \ln(P_\alpha(\text{F4})) - \ln(P_\alpha(\text{F3})) &gt; 0$), reflecting left-prefrontal approach motivation. Conversely, the <strong>Introvert</strong> class will be characterized by dominant <strong>EEG Microstate C</strong> temporal coverage (indexing anterior Default Mode Network inward focus) and elevated frontal <strong>Theta/Beta Ratios (TBR)</strong>. A Spark MLlib distributed classifier trained on these features will achieve statistically significant binary separation ($p &lt; 0.01$, $\text{ROC-AUC} \ge 0.75$, Balanced Accuracy &ge; 70%).
+  </div>
+
+  <h3>5.2 Big Data & Distributed Systems Hypothesis ($H_{\text{BigData}}$) — 3-Node Speedup & Architecture Benchmark</h3>
+  <p><strong>Research Question:</strong> Does distributing high-density biometric signal processing and feature matrix construction across dedicated Raspberry Pi 5 worker nodes achieve scalable horizontal speedup over a single-node baseline?</p>
+  <div class="callout">
+    <strong>Formal Hypothesis ($H_2$):</strong><br>
+    Distributing windowed filtering, power spectral density estimation, and $62 \times 62$ covariance matrix extraction across 2 dedicated Raspberry Pi 5 worker nodes (8 dedicated Cortex-A76 cores) using PySpark <code>mapPartitions</code> will achieve near-linear parallel speedup:
+    $$S(2) = \frac{T_1}{T_2} \ge 1.75\times \quad (\text{Parallel Efficiency } E \ge 87.5\%)$$
+    compared to executing on a single dedicated worker node ($T_1$), while maintaining memory stability strictly within RAM boundaries and generating reproducible Spark DAG execution timelines.<br>
+    The pure Rust streaming engine will achieve sub-3 ms processing latency and &lt;15 MB RSS on the 1GB worker nodes via ARM NEON SIMD, verifying its readiness for mobile phone and wearable headband deployment.
+  </div>
+
+  <h2>6. Implementation Roadmap & Project Milestones</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Milestone Name</th>
+        <th>Key Computational Activities & Deliverables</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 1</strong></td>
+        <td><strong>Cluster Provisioning & Environment Setup</strong></td>
+        <td>Flash 64-bit OS to 1x 4GB and 2x 1GB Raspberry Pi 5s; configure static IPs over Gigabit switch; install Java 17, Python 3.11, and Apache Spark 3.5; verify Spark Standalone cluster connectivity (12 cores across 3 nodes); compile Rust engine binary.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 2</strong></td>
+        <td><strong>Data Ingestion & Ground Truth Parsing</strong></td>
+        <td>Download sample MPI LEMON cohort files and <code>participants.tsv</code> via OpenNeuro/GWDG; construct PySpark ingestion script; parse NEO-FFI scores and apply median split to create binary ground-truth labels.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 3</strong></td>
+        <td><strong>Distributed Preprocessing Pipeline</strong></td>
+        <td>Implement PySpark <code>mapPartitions</code> pipeline with FIR bandpass (0.5–45 Hz), sliding-window slicing, Frontal Alpha Asymmetry (FAA), Theta/Beta Ratios (TBR), and $62 \times 62$ covariance matrices; serialize output to Apache Parquet.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 4</strong></td>
+        <td><strong>MLlib Modeling & Scaling Benchmark</strong></td>
+        <td>Train Spark MLlib Logistic Regression and Random Forest models with 10-fold cross-validation; benchmark execution time across 1 worker (4 cores) vs. 2 dedicated workers (8 cores); calculate speedup $S(2)$; profile Rust engine memory and SIMD latency.</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 5</strong></td>
+        <td><strong>Thesis Synthesis & Final Submission</strong></td>
+        <td>Author comprehensive experimental evaluation report connecting the Big Data analytics benchmarks to the overarching <em>Mandalauraux</em> thesis and mobile wearable product roadmap.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7. References & Primary Literature Citations</h2>
+  <ol>
+    <li>Babayan, A., et al. (2019). <em>A mind-brain-body dataset of MRI, EEG, cognition, emotion, and peripheral physiology in young and old adults.</em> <strong>Scientific Data</strong>, 6, 180308. DOI: 10.1038/sdata.2018.308.</li>
+    <li>Aven, J. <em>Large-Scale Data Analytics with Python and Spark.</em> Course Textbook.</li>
+    <li>Davidson, R. J. (2004). <em>What does the brain core of vitality tell us about emotion, motivation and personality?</em> <strong>Psychophysiology</strong>, 41(2), 171–184.</li>
+    <li>Costa, P. T., &amp; McCrae, R. R. (1992). <em>Revised NEO Personality Inventory (NEO-PI-R) and NEO Five-Factor Inventory (NEO-FFI) professional manual.</em> Psychological Assessment Resources.</li>
+    <li>Jung, C. G. (1921). <em>Psychologische Typen.</em> Rascher &amp; Cie, Zurich.</li>
+    <li>Barachant, A., et al. (2012). <em>Multiclass brain-computer interface classification by Riemannian geometry.</em> <strong>IEEE Transactions on Biomedical Engineering</strong>, 59(4), 920–928.</li>
+    <li>Zaharia, M., et al. (2016). <em>Apache Spark: A unified engine for big data processing.</em> <strong>Communications of the ACM</strong>, 59(11), 56–65.</li>
+  </ol>
+
+  <div class="footer">
+    Doctoral Program — Course 851: Big Data Analytics &nbsp;|&nbsp; Term Project Topic Submission &nbsp;|&nbsp; Corey McMillan
+  </div>
+
+</body>
+</html>
