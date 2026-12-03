@@ -64,17 +64,17 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Opening (No Click)</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Good afternoon everyone! My name is Corey McMillan, and I'm really excited to share what I've built for COMP 851: a distributed neuro-psychometric big data platform that decodes enduring human personality traits directly from high-density scalp brainwaves using Apache Spark, and then benchmarks that cluster against a native Rust edge engine.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Good afternoon everyone! I'm Corey McMillan, and I'm really excited to share my COMP 851 project with you. The big question I set out to explore is simple: can we predict basic personality traits directly from resting brainwaves at big-data scale using Apache Spark, and then see how that cluster stacks up against a lightweight Rust engine built for real-time headsets?</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Enthusiasm Bridge</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">What makes this project so exciting to me is that it sits right at the intersection of cognitive neuroscience, non-Euclidean geometry, and real-world distributed systems engineering, and it directly powers my doctoral thesis.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">What makes this project so fun for me is that it brings together brain science, big-data engineering, and privacy-first systems, and it feeds directly into my Ph.D. research.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why personality from EEG instead of just asking people a questionnaire?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Self-report questionnaires like the NEO-FFI suffer from social desirability bias and state mood drift. Objective resting-state cortical biomarkers, like frontal alpha asymmetry and millisecond microstate switching, give us a passive, quantitative window into trait biology.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why predict personality from brainwaves instead of just using a questionnaire?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Questionnaires are useful, but people's answers shift depending on their mood or what they think sounds good. Resting brainwaves give us an objective, passive signal straight from the brain without having to ask a single question.</p>
                   </details>
                 </article>
                 
@@ -89,27 +89,27 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Scientific Goal</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">First, what are we decoding? Carl Jung proposed in 1921 that people differ along core cognitive attitudes like Extraversion versus Introversion. In modern neuroscience, we ground those attitudes in validated NEO-FFI and BIS/BAS behavioral inventories.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">First, what are we trying to predict? Back in 1921, psychologist Carl Jung described core personality differences like being more outgoing (Extraversion) versus more inward-focused (Introversion). We pair brain recordings with standard personality surveys so our models have reliable ground truth.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Volume & Velocity</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Why does this actually require Big Data analytics? Our public dataset, MPI-Leipzig LEMON, records 62 scalp channels at 250 Hertz across 216 adults. That is over 3.21 billion voltage samples before we even construct spatial features.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">So why do we actually need Big Data tools here? Our open dataset, called LEMON, records 62 brain sensors 250 times every second across 216 adults. That adds up to more than 3.2 billion raw data points before we even start extracting patterns.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Variety & Veracity</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And raw EEG is notoriously messy. We're simultaneously wrestling with noisy microvolt time series, curved 61-by-61 covariance matrices, and tabular psychometric scales.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And brainwave data is messy. We're juggling noisy electrical streams, big 61-by-61 sensor correlation tables, and survey scores all at the same time.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Biometric Sovereignty</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Finally, brainwaves are an immutable biometric 'brainprint.' You can reset a password, you can't reset your cortex, so we engineered an air-gapped local edge compute architecture rather than dumping raw neural streams into a public cloud.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Privacy First</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Last, your brainwaves are basically a permanent biological fingerprint. You can reset a leaked password, but you can't reset your brain. That's why we designed this to run locally on private edge machines instead of uploading raw brain data to a public cloud.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why 62 channels instead of a consumer 4-channel headband?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Spatial covariance on the Symmetric Positive-Definite manifold captures whole-brain functional connectivity across frontal, parietal, and occipital networks. High-density 62-channel BIDS data lets us rigorously benchmark the full O(C^2) Big Data dimensionality before pruning down for wearable hardware.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why use 62 brain sensors instead of a simple 4-sensor consumer headband?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">With 62 sensors across the whole head, we can see how different brain regions talk to each other. Starting with full high-density data lets us test our big-data pipeline at maximum scale before shrinking it down for wearable devices later.</p>
                   </details>
                 </article>
                 
@@ -124,27 +124,27 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Visual Walkthrough First</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Take a look at the scalp topomaps across the top of this slide. On the left is our resting Frontal Alpha Asymmetry contrast between Extraverts and Introverts, and beside it are the four canonical brain microstates A through D.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Take a quick look at the head maps across the top of this slide. On the left, you can see the difference in frontal brainwave balance between outgoing and inward-focused people. Next to it are four repeating whole-brain patterns, called microstates A through D, that flicker on and off every fraction of a second.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Artifact Remediation</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Getting clean brain signatures starts with solving eye blinks and jaw clenches. Instead of throwing away a third of our recording whenever someone blinks, we regress out the vertical EOG channel (cutting blink power by over 20 decibels) and use sliding-window Artifact Subspace Reconstruction to repair muscle bursts so we retain over 85% of our windows.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Cleaning Blinks & Muscle Noise</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Before any machine learning can work, we have to clean up eye blinks and jaw tension. Instead of throwing away a huge chunk of the recording every time someone blinks, we use the eye sensor to subtract the blink signal out, cutting blink noise by more than 99 percent. Then we automatically repair short muscle spikes so we keep over 85 percent of our usable brain data.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: 1/f Aperiodic Split</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here's a huge neuroscience insight we added after the mid-term: older adults have a flatter 1/f background power spectrum than younger adults. If you just integrate raw alpha power, you confound personality with aging. By fitting and subtracting the 1/f slope first, we isolate pure oscillatory periodic alpha asymmetry.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Removing Age Bias (1/f Slope)</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here's a really cool discovery we built in after the mid-term: as people get older, their background brain static naturally flattens out. If you just measure raw brainwave strength, your model accidentally learns someone's age instead of their personality. So we measure and subtract that background slope first to isolate the true rhythmic brainwaves.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Microstates & SPD</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Then we fuse those spectral biomarkers with millisecond-scale microstate Markov transitions and Ledoit-Wolf regularized 61-by-61 spatial covariance matrices so every covariance matrix is guaranteed strictly positive-definite.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Brain Connectivity Patterns</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Finally, we pair those clean brainwave rhythms with fast whole-brain switching patterns and 61-by-61 sensor correlation tables, stabilized with a small math adjustment so the matrices never blow up or divide by zero.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "How do you know your 1/f slope fit isn't biased by the 10 Hz alpha peak itself?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Great question. We explicitly exclude the 7.5 to 13.5 Hz alpha peak window when fitting the log-log aperiodic regression line, and our anchor test verifies recovery of a synthetic 1/f^1.50 slope to within 0.05 error even with a strong injected 10 Hz peak.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "How do you make sure the strong 10 Hz alpha wave doesn't throw off your background slope estimate?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">We simply skip right over the 7.5 to 13.5 Hz alpha range when fitting the background line. We even tested it on synthetic data with a huge fake alpha spike and still recovered the true background slope within 0.05.</p>
                   </details>
                 </article>
                 
@@ -158,28 +158,28 @@
                   </div>
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Broadcast & Lazy Streaming</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Moving from neuroscience to Spark systems engineering: we design our Butterworth and 50 Hz notch filters once on the driver and broadcast them to executors. Better yet, workers lazily stream binary BrainVision files inside RDD mapPartitions, keeping Spark driver memory flat under 2 gigabytes.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Smart Filtering & Lazy Loading</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Now let's talk about how Apache Spark makes this fast. We build our noise filters just once on the main driver and broadcast them to every worker. Better yet, workers read each person's raw brainwave file directly inside their own partition, which keeps the main driver's memory flat under 2 gigabytes.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Partitioned Parquet</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Once cleaned, we persist spectral, microstate, and 61-by-61 SPD upper-triangle vectors into Snappy-compressed Parquet partitioned on disk by Eyes-Closed versus Eyes-Open.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Partitioned Parquet Cache</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Once a recording is cleaned, we save all extracted brain features into compressed Parquet files split into Eyes-Closed and Eyes-Open folders. That way we do the heavy signal cleaning once and reuse it across every experiment.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Fold-Isolated Fréchet Mean</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Now here's a detail I'm especially proud of: every person's skull thickness shifts their covariance matrix, so you have to center matrices around a Riemannian Fréchet geometric mean. We wrote a custom Spark ML Estimator using RDD.treeAggregate with scaled integer fixed-point summation, so the geometric mean is computed strictly inside each training fold AND produces bit-for-bit identical results regardless of partition order.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Fair Brain Alignment Per Fold</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here's a subtle math trap we solved: everyone's skull thickness shifts their sensor correlation numbers slightly, so you have to re-center those tables on a curved geometric surface, similar to measuring flight routes over a round globe instead of a flat map. We built a custom Spark step that calculates that center strictly inside each training fold, using exact integer math so the answer is bit-for-bit identical no matter how Spark splits the partitions.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Nested Subject-Wise CV</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Finally, we never split adjacent windows randomly across train and test because that leaks subject identity. Every inner and outer fold isolates whole participants, aggregates window probabilities up to a person-level vote, and validates significance with 1,000 subject-level permutations.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Honest Person-by-Person Testing</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And most importantly, we never let windows from the same person land in both training and testing. Every split holds out whole people, combines all of a person's windows into one final vote, and double-checks results by shuffling the answer key 1,000 times.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why did you use fixed-point int64 summation inside RDD.treeAggregate?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">In IEEE-754 floating point, (a + b) + c doesn't always equal a + (b + c), so changing the number of Spark partitions can shift matrix averages by 1e-16. Fixed-point int64 addition is strictly associative and commutative, giving us exact 0.0 bit-for-bit reproducibility across any cluster topology.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why use exact integer math inside Spark's treeAggregate?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Regular decimal math on computers can vary by tiny rounding errors depending on which worker finishes first. Scaling the numbers into exact whole integers makes addition 100 percent order-independent, so you get the exact same result whether you run on 1 worker or 30.</p>
                   </details>
                 </article>
                 
@@ -194,32 +194,32 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Walk the Flow Diagram</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here's the bird's-eye view of our four computational stages: from BIDS ingestion on the left, through broadcast mapPartitions filtering, multi-modal feature extraction, and out to condition-partitioned Parquet and leak-free MLlib evaluation on the right.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here's the whole pipeline at a glance: raw brain recordings and survey scores come in on the left, move through Spark worker filtering and feature extraction in the middle, and land in compressed Parquet storage and leak-free model testing on the right.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Scenario A</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">We designed four crisp experimental scenarios. Scenario A tests horizontal scaling across 1, 2, and 3 edge-capped Spark workers, each strictly capped at 2 vCPUs and 2 GB of RAM.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Scenario A (Cluster Scaling)</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">We ran four main experiments. First, we scaled from 1 to 3 simulated edge workers, each capped at 2 CPU cores and 2 gigabytes of RAM, to see how well Spark speeds up.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Scenario B</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Scenario B runs a systematic 5-modality ablation matrix to see which brain representations actually carry signal across Eyes-Closed and Eyes-Open blocks.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Scenario B (Feature Comparison)</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Second, we tested five different groups of brain features head-to-head across Eyes-Closed and Eyes-Open states to see what actually carries the strongest signal.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Scenario C</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Scenario C expands beyond Extraversion to Thinking/Feeling, Intuition/Sensing, continuous BIS/BAS scores, and young versus older age strata.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Scenario C (More Traits & Ages)</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Third, we expanded beyond Extraversion to test Thinking versus Feeling, Intuition versus Sensing, reward-sensitivity scores, and younger versus older adults.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Scenario D</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And Scenario D puts our distributed PySpark pipeline head-to-head against a compiled pure-Rust edge engine on the exact same 61-channel epochs.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Scenario D (Spark vs. Rust)</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And fourth, we pitted our Spark cluster directly against a lean, native Rust engine running the exact same brainwave math.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why did you choose RDD mapPartitions for DSP instead of Pandas UDFs?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Each subject recording must be filtered continuously in time before slicing into overlapping 2-second windows; otherwise zero-phase filter edge transients corrupt every window boundary. Subject-level RDD mapPartitions lets SciPy process contiguous C-arrays per recording with zero per-window serialization overhead.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why process recordings inside RDD mapPartitions instead of Pandas UDFs?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">You have to filter a person's brainwave continuously from start to finish before chopping it into 2-second slices, otherwise the filter creates spikes at every cut. Handling one full recording per partition keeps the math clean and avoids extra data copying.</p>
                   </details>
                 </article>
                 
@@ -234,32 +234,32 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Anchor the Before Picture</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">To show clear progress since the mid-term report, let's quickly recap where we stood at Milestone M1.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">To show how far the project has come since the mid-term, here is where we stood back at Milestone 1.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: M1 Scope</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">At mid-term, we had a working 36-subject calibrated cohort producing 1,116 clean windows stored in 39 megabytes of Snappy Parquet.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Mid-Term Scope</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">At mid-term, we had a 36-person calibrated test cohort producing about 1,100 clean windows saved in 39 megabytes of Parquet.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Scaling Proof</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">As you can see on the left, scaling from 1 to 3 workers cut total wall time from 25.6 seconds down to 11.5 seconds, a 2.23x speedup.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Early Scaling Win</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">As you can see on the left, moving from 1 worker to 3 workers cut total run time from 25.6 seconds down to 11.5 seconds, a 2.23x speedup.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Initial Decoding</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">We proved leak-free Subject-Wise CV worked on binary Extraversion/Introversion using identity-referenced covariance matrices.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: First Working Classifier</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">We proved our person-by-person testing loop worked on Extraversion versus Introversion without leaking subjects across folds.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Honest Mid-Term Gaps</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Crucially, we also spotted four clear gaps at mid-term: we still needed real binary BIDS ingestion, ocular/ASR & 1/f artifact cleaning, fold-isolated Fréchet alignment, microstate dynamics, statistical permutation tests, and our Rust comparison.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: What Was Still Missing</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">At mid-term we were upfront about what still needed work: real raw file readers, blink and age-slope cleaning, fair per-fold brain centering, fast microstates, statistical proof against luck, and our Rust comparison.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why was mid-term AUC 1.000?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Because the mid-term prototype intentionally used physiologically calibrated synthetic waveforms to validate end-to-end Spark plumbing and scaling. That's exactly why building real BrainVision/EEGLAB streaming, 1/f cleaning, and 1,000-shuffle permutation gates was our top priority after mid-term.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why was the mid-term accuracy 1.000?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">The mid-term version used clean simulated brainwaves on purpose so we could verify our Spark wiring and scaling math end-to-end. That's exactly why adding real binary file readers, blink cleaning, and 1,000-shuffle chance tests was our top priority after mid-term.</p>
                   </details>
                 </article>
                 
@@ -274,22 +274,22 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Point to Chart</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">This slide captures the leap from our mid-term prototype to our final production-grade architecture across Milestones M2 through M5.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">This chart shows the real jump from our mid-term prototype to our finished system across all five milestones.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: 2.5x Verification</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">On the left, look at the quantitative jump: we grew from 7 to all 16 completed user stories, expanded from 2 to 5 distinct neuro-feature modalities, scaled from 1 to 5 psychometric targets, and grew our automated Pillar 8 Anchor Truth suite from 10 tests at 86% coverage to 26 deterministic tests passing at 91.44% coverage.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Much Stronger Testing</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">On the left, we went from 7 completed user stories to all 16, expanded from 2 feature types to 5, grew from 1 personality score to 5 targets, and more than doubled our automated safety tests from 10 up to 26, hitting 91.4 percent code coverage.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Production Capabilities</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">On the right, every single mid-term roadmap commitment is now live and verified: real BIDS binary parsing with SHA-256 audit manifests, >20 dB blink removal, 1/f slope recovery within 0.05 error, 4-state microstates, zero-leakage Fréchet whitening, and our pure-Rust benchmark crate.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Every Roadmap Item Delivered</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">On the right, every gap we flagged at mid-term is now built and verified: real BIDS binary streaming with file checksums, 99-percent blink removal, age-slope correction, whole-brain microstates, zero-leakage alignment, and our standalone Rust engine.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "What does 'Anchor Truth Gate' mean in practice?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Instead of trusting eyeballed plots, every mathematical invariant (such as congruence invariance, polarity invariance on inverted brain maps, 0.0 validation fold leakage, and <=1e-5 Rust-to-Python parity) is encoded as a fast automated test that fails loudly if anything ever regresses.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "What do those 26 automated safety tests actually check?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Instead of just eyeballing charts, we wrote automated checks for every hard rule: zero subject overlap, zero validation leakage into brain alignment, blink removal over 20 dB, and exact math agreement between Python and Rust.</p>
                   </details>
                 </article>
                 
@@ -304,22 +304,22 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Point to ROC & Table</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Turning to our neuro-psychometric findings: on the left are our resting Frontal Alpha Asymmetry and Theta/Beta Ratio distributions paired with Subject-Wise ROC curves, and on the right is our 5-modality ablation matrix with every row verified at 0.0 subject leakage.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here are our brain-feature findings. On the left, you can see clear separation in frontal brainwave balance alongside our model ROC curves. On the right is our 5-feature comparison table, with every single row verified at zero data leakage.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: 1,000x Subject Permutations</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Instead of assuming an AUC above 0.50 is meaningful, we shuffle ground-truth labels strictly at the participant level 1,000 times. On pure noise, our null distribution centers right at 0.50 and Holm-Bonferroni correction catches every false discovery.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: 1,000-Shuffle Proof Against Luck</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">To make sure our scores aren't just lucky guesses, we randomly shuffle who has which personality label 1,000 times. On pure random noise, the score lands right at 50-50 chance, and our multiple-testing check catches every false alarm.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Subject-Level Voting</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Aggregating window probabilities up to a single person-level prediction stabilizes noisy 2-second segments across Extraversion, Thinking/Feeling, Intuition/Sensing, and continuous BIS/BAS regression.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Voting Across All Windows</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Combining predictions across all of a person's 2-second windows into one person-level vote smooths out momentary brain noise across all of our personality traits.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why shuffle labels at the subject level instead of shuffling all windows?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">If you shuffle 1,100 correlated windows independently, you artificially inflate the effective sample size and produce falsely tiny p-values. Shuffling strictly at the unique subject_id level respects the true biological degrees of freedom.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why shuffle labels by person instead of shuffling every 2-second window?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Because 30 windows from the same person look very similar to each other. Shuffling individual windows fools the test into thinking you have way more independent people than you actually do, which makes p-values look artificially good.</p>
                   </details>
                 </article>
                 
@@ -334,32 +334,32 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Point to Table</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Looking closely at our Spark stage telemetry across 1, 2, and 3 edge-capped workers: total execution drops from 25.62 seconds to 15.07 seconds on 2 workers and 11.49 seconds on 3 workers.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Here is the stage-by-stage timing breakdown across 1, 2, and 3 edge-capped Spark workers. Overall runtime drops from 25.6 seconds down to 15.1 seconds on 2 workers and 11.5 seconds on 3 workers.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Stage 2–3 Near-Linear Speedup</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Notice where the biggest win happens: the compute-heavy DSP and Riemannian SPD stage scales from 5.04 seconds down to 1.92 seconds (a 2.63x acceleration on 3 workers) because broadcast filters eliminate redundant design work.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Heavy Math Scales Best</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Look at the DSP and matrix math column: it drops from 5.04 seconds down to 1.92 seconds, which is 2.63 times faster on 3 workers. Broadcasting the filters once makes that stage scale almost linearly.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Associative Fixed-Point Reduction</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Our fixed-point treeAggregate Fréchet mean keeps driver communication tiny while preserving bit-exact consistency across worker counts.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Bit-Exact Distributed Averaging</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Our integer-scaled Spark reduction keeps network traffic tiny while giving identical brain-centering results across any cluster size.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Zero Re-Computation</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Caching condition-partitioned Snappy Parquet means 10-fold Nested CV reads the materialized covariance store once instead of re-filtering raw waveforms.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Clean Once, Reuse Everywhere</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Saving cleaned matrices into Eyes-Closed and Eyes-Open Parquet folders means our 10-fold model tuning never wastes time re-filtering raw brainwaves.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Dual-Mode Cluster Readiness</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And our custom Docker edge image integrates directly with the Spark REST Status API to log shuffle bytes and JVM garbage collection automatically.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Live Cluster Telemetry Ready</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And we packaged the whole cluster in a custom Docker image that pulls live shuffle and memory stats straight from Spark's built-in web API.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why is overall 3-worker efficiency 74.3% instead of 100%?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Classic Amdahl's Law: while Stage 2–3 DSP scales at 88% efficiency (2.63x on 3 workers), Stage 4 includes fixed JVM task scheduling, Parquet metadata commits, and small-fold driver synchronization across MLlib iterations.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Why is total 3-worker efficiency 74 percent instead of 100 percent?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">That's classic Amdahl's Law in action. The heavy signal-processing stage hits 88 percent efficiency, while the remaining time includes fixed Spark startup, Parquet file writes, and small coordination steps during model training.</p>
                   </details>
                 </article>
                 
@@ -374,32 +374,32 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Set Up the Punchline</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">This is my favorite systems slide of the entire project: putting our distributed PySpark cluster side-by-side against a zero-dependency pure-Rust streaming engine we built from scratch.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">This is my favorite systems result in the whole project: comparing our distributed Spark cluster head-to-head against a lightweight native Rust engine we wrote from scratch with zero outside libraries.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Exact Mathematical Parity</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">First, we proved it's an apples-to-apples comparison: on identical 61-channel epochs, our pure-Rust Welch PSD and Jacobi eigensolver match Python/SciPy within 10^-5 relative L2 error.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Apples-to-Apples Math</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">First, we proved both engines do the exact same math. On identical 61-sensor brain slices, our Rust code matches Python and SciPy to within 0.001 percent.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Spark Wins Cohort Batch</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">When processing huge retrospective cohorts across multiple cores, 3-worker Spark dominates raw batch throughput at 581.25 windows per second and gives us distributed MLlib pipelines out of the box.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Spark Wins Big Batch Jobs</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">When you're crunching hundreds of saved recordings across multiple machines, 3-worker Spark leads raw batch speed at 581.25 windows per second and gives you distributed machine learning right out of the box.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Rust Wins Real-Time Edge</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Flip to single-node real-time streaming: a single Rust thread processes an entire 2-second 61-channel epoch in just 5.6002 milliseconds median and 5.684 milliseconds at the 99th percentile, with zero GC jitter.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Rust Wins Live Streaming</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Switch to real-time live streaming on a single edge device, and Rust shines: one single thread finishes a full 2-second brain slice in about 5.6002 milliseconds, with no Java garbage-collection pauses.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: 15.55x Lower Memory</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And look at memory on the right: Rust peaks at 8.39 MB versus 912.0 MB for Spark's JVM and Python workers, a 108.69x memory reduction! That empirically proves why you use Spark for big population discovery and Rust for battery-powered edge headsets.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Over 15x Less Memory</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And look at RAM on the right: Rust tops out at just 8.39 megabytes compared to 912.0 megabytes for Spark's Java and Python stack, more than 108.69 times less memory! That proves you want Spark for big retrospective studies and Rust for battery-powered wearable devices.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Could you run Rust inside Spark executors?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Yes. Compiling the Rust engine via PyO3 or JNI would give Spark workers native C-speed DSP while keeping Spark's distributed fault tolerance and Parquet/MLlib ecosystem. That's a compelling next optimization for 200+ subject cohorts.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Could you put the Rust engine inside Spark workers?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Definitely! Calling compiled Rust from Spark workers would give you native C-like speed on each node while keeping Spark's fault tolerance and Parquet ecosystem. That's a great next step for scaling past 200 subjects.</p>
                   </details>
                 </article>
                 
@@ -413,33 +413,33 @@
                   </div>
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: JVM Heap OOM</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Three big lessons really stuck with me. First, running Spark MLlib PCA directly on 2,265-dimensional tangent vectors crashed the JVM heap because RowMatrix constructs a dense D-by-D covariance matrix in memory. Switching to O(D) L-BFGS Logistic Regression and curated subspace slicing for trees solved it cleanly.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Solving Spark Memory Crashes</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Three big lessons really stood out to me. First, running Spark's built-in PCA on over 2,200 features crashed Java's memory because it tried to build a huge square matrix in RAM. Switching to memory-efficient logistic regression and smaller feature subsets for trees fixed it cleanly.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Subtle Manifold Leakage</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Second, data leakage in neuroscience isn't just random row splitting; even computing a global covariance mean before CV leaks test-set geometry. Wrapping our Fréchet mean as a fold-isolated Spark Estimator eliminated that completely.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Catching Hidden Data Leakage</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Second, data leakage isn't just putting the same person in train and test. Even averaging brain matrices across everyone before splitting sneaks test info into training. Making brain centering a per-fold Spark step closed that loophole for good.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Thesis Trajectory</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Third, this project directly bridges COMP 851 with my Mandalauraux doctoral thesis: Spark handles large-scale offline cohort discovery while Rust drives live, private edge inference.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Feeding My Ph.D. Thesis</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Third, this class directly shaped my Mandalauraux doctoral thesis: Spark is unbeatable for discovering patterns across huge populations, while Rust is the right tool for private, live edge headsets.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Transparent AI Usage</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">To be completely transparent about AI tools: I used Antigravity AI as a pair-engineering partner for modular architecture scaffolding, test-driven anchor gates, and visualization layout, while all scientific framing, mathematical invariants, and verification decisions were strictly human-directed.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 4: Honest AI Tool Usage</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">To be completely transparent about AI tools: I used Antigravity AI like an engineering partner to help structure modules, write automated safety tests, and format visuals, while I directed all of the science, math choices, and verification.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 5: Conference Paper & Effort</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">In total, this represents roughly 95 hours across five structured milestones, and we plan to scale our 5-page IEEE manuscript to the full 216-subject LEMON cohort for submission to IEEE JBHI or IEEE BigData.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 5: Effort & Next Paper</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Altogether I put in about 95 hours across five milestones, and my plan is to expand our 5-page IEEE paper to all 216 LEMON subjects for submission to IEEE JBHI or IEEE BigData.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "What surprised you most technically during the semester?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">How much clean architecture accelerates research. Enforcing thin <30-line CLI scripts and automated anchor gates felt slower on Day 1, but by Phase 4 it let us add Fréchet alignment, microstates, and Rust parity with zero regressions.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "What surprised you most while building this?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">How much clean design speeds you up later. Spending extra time early on small scripts and automated safety tests felt slower at first, but by the end it let me add microstates, curved-space alignment, and Rust benchmarking without breaking anything.</p>
                   </details>
                 </article>
                 
@@ -454,27 +454,27 @@
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Frame Solo Teamwork Authentically</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Even though I executed this as a solo Ph.D. investigator, I deliberately structured the project to model real multi-disciplinary team engineering, wearing four distinct hats across privacy architecture, neuro-DSP, distributed Spark/Rust systems, and statistical validation.</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Even though I worked solo on this project, I intentionally ran it like a real four-person engineering team, wearing four clear hats across data privacy, brain signal cleaning, distributed Spark and Rust systems, and statistical testing.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Built for Handoffs</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Our 5-Tier Deep Seam architecture keeps every domain isolated behind a clean public facade with zero circular imports, meaning a neuroscientist can modify microstate math without ever touching Spark cluster plumbing.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1: Clean Handoff Boundaries</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Every part of the system lives behind a small, clear front door with zero tangled imports. That means a brain scientist can tweak signal math without ever risking a Spark cluster crash.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Vertical Slice Discipline</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Breaking the semester into 16 checkable vertical user stories and 26 automated anchor gates kept momentum high and ensured nothing broke between milestones.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 2: Step-by-Step User Stories</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Breaking the semester into 16 small user stories and 26 automated checks kept progress visible every week instead of ending up with one fragile giant notebook.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Open-Science Collaboration</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And by adhering strictly to OpenNeuro BIDS standards and deterministic audit manifests, any external lab can reproduce or extend our results cleanly.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 3: Ready for Open Science</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">And because everything follows the public OpenNeuro data standard with automatic file manifests, any outside researcher can clone the repo and reproduce our work cleanly.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "How would you split this across a 4-person research team next semester?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">It splits naturally along our exact domain barrels: Engineer 1 owns the BIDS Gateway & Privacy Guard, Engineer 2 owns DSP & Microstates, Engineer 3 owns Distributed Spark & Riemannian Fréchet geometry, and Engineer 4 owns MLlib Nested CV & the Rust edge engine.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "If you had four teammates next semester, how would you divide the work?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">It splits right along our four modules: one person owns data downloads and privacy checks, one owns signal cleaning and microstates, one owns Spark cluster scaling and curved-space alignment, and one owns model testing and the Rust engine.</p>
                   </details>
                 </article>
                 
@@ -488,18 +488,18 @@
                   </div>
                   <div class="space-y-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1–5: Literature Grounding</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Our work is grounded in 20 peer-reviewed papers, 85% published between 2021 and 2025, spanning Pacheco's 1/f personality neuroscience, Tomescu's EEG microstates, Shi and Liu's 2025 IEEE JBHI Riemannian methods, and Singh's Apache Spark neuro-analytics, anchored on LEMON, Spark, and Barachant's foundational Riemannian BCI work.</p>
+                  <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">CLICK 1–5: Recent Research Backing</div>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">Everything here builds on 20 peer-reviewed papers, with 85 percent published in just the last five years, covering recent work on background brain slopes, microstates, curved-space brain geometry, and Apache Spark for health data.</p>
                 </div>
                 
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1">
                   <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Close with Energy</div>
-                  <p class="text-base md:text-lg leading-relaxed text-slate-800">All code, Docker configs, the 26-test anchor suite, our 5-page IEEE paper, and our live client-side filterable interactive showcase are linked right here. Thank you so much for your time, and I'd love to take your questions or walk through the live interactive showcase!</p>
+                  <p class="text-base md:text-lg leading-relaxed text-slate-800">All of the code, Docker setups, 26 automated tests, our 5-page IEEE paper, and an interactive browser showcase are live on my GitHub right here. Thanks so much for listening! I'd love to answer your questions or pull up the live interactive showcase.</p>
                 </div>
                 </div>
                   <details class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Can you show the interactive showcase live?"</summary>
-                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Yes! Open `course-851-interactive-showcase.html` in the browser to live-filter the 5-modality ablation table across E/I, T/F, N/S, Eyes-Closed vs. Eyes-Open, and Young vs. Older age cohorts in real time.</p>
+                    <summary class="cursor-pointer font-bold text-sm text-emerald-950">Mastery Q&amp;A Prep: "Can you show us the interactive showcase?"</summary>
+                    <p class="text-sm text-slate-800 mt-2 leading-relaxed">Absolutely! I can open our self-contained HTML showcase right in the browser and filter our feature results live by personality trait, Eyes-Closed versus Eyes-Open, and age group.</p>
                   </details>
                 </article>
                 
