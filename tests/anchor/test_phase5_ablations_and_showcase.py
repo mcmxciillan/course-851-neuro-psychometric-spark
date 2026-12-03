@@ -152,7 +152,7 @@ def test_us16_topomap_tradeoff_figures_and_interactive_filterable_showcase(tmp_p
     json.dumps(showcase_state)  # Must be strictly JSON-serializable
 
     # End-to-end compile_all produces IEEE HTML, PDF, Markdown, AND interactive HTML showcase
-    outputs = IeeeReportCompiler.compile_all(PROJECT_ROOT)
+    outputs = IeeeReportCompiler.compile_all(PROJECT_ROOT, output_dir=tmp_path / "report_out")
     assert "showcase" in outputs
     showcase_html_path = outputs["showcase"]
     assert showcase_html_path.exists()
@@ -164,12 +164,14 @@ def test_us16_topomap_tradeoff_figures_and_interactive_filterable_showcase(tmp_p
     assert 'id="filter-modality"' in html_text
 
 
-def test_final_presentation_deck_animations_zero_code_and_html_script() -> None:
+def test_final_presentation_deck_animations_zero_code_and_html_script(tmp_path: Path) -> None:
     """Verifies 13-slide NCAT PPTX has click-by-click animations, zero source code, and HTML guide."""
     from pptx import Presentation
     from src.domains.reporting import PresentationBuilder
 
-    outputs = PresentationBuilder.compile_presentation_package(PROJECT_ROOT)
+    outputs = PresentationBuilder.compile_presentation_package(
+        PROJECT_ROOT, output_dir=tmp_path / "pres_out"
+    )
     assert outputs["pptx"].exists()
     assert outputs["script_html"].exists()
 

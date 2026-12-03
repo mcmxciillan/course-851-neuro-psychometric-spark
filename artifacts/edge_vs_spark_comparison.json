@@ -1,12 +1,12 @@
 {
-  "rust_windows_per_sec": 178.39,
-  "rust_p50_latency_ms": 5.6002,
-  "rust_p99_latency_ms": 5.684,
-  "rust_peak_rss_mb": 8.39,
-  "spark_1w_windows_per_sec": 221.43,
-  "spark_3w_windows_per_sec": 581.25,
+  "rust_windows_per_sec": 149.81,
+  "rust_p50_latency_ms": 6.6692,
+  "rust_p99_latency_ms": 6.8172,
+  "rust_peak_rss_mb": 58.91,
+  "spark_1w_windows_per_sec": 251.16,
+  "spark_3w_windows_per_sec": 281.25,
   "spark_peak_rss_mb": 912.0,
-  "throughput_ratio_rust_vs_spark1w": 0.81,
-  "throughput_ratio_rust_vs_spark3w": 0.31,
-  "memory_reduction_factor": 108.69
+  "throughput_ratio_rust_vs_spark1w": 0.6,
+  "throughput_ratio_rust_vs_spark3w": 0.53,
+  "memory_reduction_factor": 15.48
 }

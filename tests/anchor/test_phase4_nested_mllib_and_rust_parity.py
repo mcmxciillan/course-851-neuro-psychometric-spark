@@ -116,12 +116,23 @@ def test_us14_rust_edge_node_numerical_parity_and_benchmark_gateway(tmp_path: Pa
     epoch[3, :] += 5.0 * np.sin(2 * np.pi * 10.0 * t)
     epoch[4, :] += 11.0 * np.sin(2 * np.pi * 10.0 * t)
 
-    # Python reference outputs
+    # Python reference outputs (including CAR + 4th-order Butterworth + 50 Hz Notch SOS filter!)
+    sos_bundle = DspModule.design_filter_sos_bundle(fs=fs)
+    py_filtered = DspModule.apply_car_and_zero_phase_filter(epoch, sos_bundle)
     py_spec = DspModule.compute_window_spectral_features(epoch, fs=fs)
     py_riem = RiemannianModule.project_to_tangent_space(epoch)
 
     # Rust native binary outputs (compiled via cargo build --release in benchmarks/rust_edge_node)
     rust_crate_dir = PROJECT_ROOT / "benchmarks" / "rust_edge_node"
+    rs_filtered = RustEdgeBenchmarkGateway.apply_car_and_sos_filter_rust(
+        rust_crate_dir=rust_crate_dir,
+        raw_eeg=epoch,
+        sos_bundle=sos_bundle,
+        work_dir=tmp_path,
+    )
+    filt_rel_l2 = float(np.linalg.norm(py_filtered - rs_filtered) / np.linalg.norm(py_filtered))
+    assert filt_rel_l2 <= 1e-5, f"CAR + SOS filter L2 parity error {filt_rel_l2:.2e} > 1e-5"
+
     rs_out = RustEdgeBenchmarkGateway.compute_epoch_features_rust(
         rust_crate_dir=rust_crate_dir,
         epoch=epoch,
@@ -146,13 +157,14 @@ def test_us14_rust_edge_node_numerical_parity_and_benchmark_gateway(tmp_path: Pa
     assert bands_rel_l2 <= 1e-5, f"Band power L2 error {bands_rel_l2:.2e} > 1e-5"
     assert tan_rel_l2 <= 1e-5, f"SPD tangent L2 error {tan_rel_l2:.2e} > 1e-5"
 
-    # AC-1: Streaming latency & RSS benchmark on batch of epochs
+    # AC-1: Streaming latency & RSS benchmark on batch of epochs (full CAR+SOS+Welch+SPD)
     batch_epochs = [epoch + rng.normal(0, 0.2, size=epoch.shape) for _ in range(24)]
     bench_metrics = RustEdgeBenchmarkGateway.run_streaming_benchmark(
         rust_crate_dir=rust_crate_dir,
         epochs=batch_epochs,
         fs=fs,
         work_dir=tmp_path,
+        sos_bundle=sos_bundle,
     )
     assert bench_metrics.windows_per_sec > 10.0
     assert bench_metrics.p99_latency_ms >= bench_metrics.p50_latency_ms > 0.0
@@ -171,6 +183,6 @@ def test_us14_rust_edge_node_numerical_parity_and_benchmark_gateway(tmp_path: Pa
     assert comparison.memory_reduction_factor > 5.0
 
     saved_json = BenchmarkReportStateModel.run_edge_comparison_and_save(
-        project_root=PROJECT_ROOT, n_windows=12
+        project_root=PROJECT_ROOT, n_windows=12, output_dir=tmp_path / "edge_out"
     )
     assert saved_json.exists()

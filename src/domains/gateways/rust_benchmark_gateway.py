@@ -131,12 +131,51 @@ class RustEdgeBenchmarkGateway:
         )
 
     @classmethod
+    def apply_car_and_sos_filter_rust(
+        cls,
+        rust_crate_dir: Path,
+        raw_eeg: np.ndarray,
+        sos_bundle: dict[str, np.ndarray],
+        work_dir: Path,
+    ) -> np.ndarray:
+        """Executes CAR + zero-phase Butterworth bandpass & 50 Hz notch SOS filtering in Rust."""
+        bin_path = cls.ensure_release_binary(rust_crate_dir)
+        work_dir.mkdir(parents=True, exist_ok=True)
+        in_bin = work_dir / "rust_filt_in.bin"
+        notch_bin = work_dir / "rust_notch_sos.bin"
+        bp_bin = work_dir / "rust_bp_sos.bin"
+        out_bin = work_dir / "rust_filt_out.bin"
+
+        n_channels, n_samples = raw_eeg.shape
+        in_bin.write_bytes(np.ascontiguousarray(raw_eeg, dtype="<f8").tobytes())
+        notch_bin.write_bytes(np.ascontiguousarray(sos_bundle["notch_sos"], dtype="<f8").tobytes())
+        bp_bin.write_bytes(np.ascontiguousarray(sos_bundle["bandpass_sos"], dtype="<f8").tobytes())
+
+        subprocess.run(
+            [
+                str(bin_path),
+                "filter_parity",
+                str(in_bin),
+                str(notch_bin),
+                str(bp_bin),
+                str(n_channels),
+                str(n_samples),
+                str(out_bin),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return np.frombuffer(out_bin.read_bytes(), dtype="<f8").reshape((n_channels, n_samples)).copy()
+
+    @classmethod
     def run_streaming_benchmark(
         cls,
         rust_crate_dir: Path,
         epochs: list[np.ndarray],
         fs: float,
         work_dir: Path,
+        sos_bundle: dict[str, np.ndarray] | None = None,
     ) -> RustStreamingBenchmarkMetrics:
         """Benchmarks native Rust streaming throughput, p50/p99 latency, and peak RSS memory."""
         bin_path = cls.ensure_release_binary(rust_crate_dir)
@@ -148,21 +187,24 @@ class RustEdgeBenchmarkGateway:
         n_epochs, n_channels, n_samples = stacked.shape
         in_bin.write_bytes(stacked.tobytes())
 
-        subprocess.run(
-            [
-                str(bin_path),
-                "bench",
-                str(in_bin),
-                str(n_epochs),
-                str(n_channels),
-                str(n_samples),
-                str(float(fs)),
-                str(out_json),
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        cmd = [
+            str(bin_path),
+            "bench",
+            str(in_bin),
+            str(n_epochs),
+            str(n_channels),
+            str(n_samples),
+            str(float(fs)),
+            str(out_json),
+        ]
+        if sos_bundle is not None:
+            notch_bin = work_dir / "rust_bench_notch_sos.bin"
+            bp_bin = work_dir / "rust_bench_bp_sos.bin"
+            notch_bin.write_bytes(np.ascontiguousarray(sos_bundle["notch_sos"], dtype="<f8").tobytes())
+            bp_bin.write_bytes(np.ascontiguousarray(sos_bundle["bandpass_sos"], dtype="<f8").tobytes())
+            cmd.extend([str(notch_bin), str(bp_bin)])
+
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
         payload = json.loads(out_json.read_text(encoding="utf-8"))
         return RustStreamingBenchmarkMetrics(
             n_windows=int(payload["n_windows"]),

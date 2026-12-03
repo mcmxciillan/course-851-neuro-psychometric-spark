@@ -1,0 +1,188 @@
+[
+  {
+    "modality": "Total Band Power",
+    "condition": "eyes_closed",
+    "window_roc_auc": 0.9807,
+    "subject_roc_auc": 0.9969,
+    "cohens_d": 5.1388,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 1.0
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Periodic + 1/f Aperiodic PSD",
+    "condition": "eyes_closed",
+    "window_roc_auc": 0.9978,
+    "subject_roc_auc": 1.0,
+    "cohens_d": 9.0107,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 1.0
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "EEG Microstates (A-D)",
+    "condition": "eyes_closed",
+    "window_roc_auc": 0.819,
+    "subject_roc_auc": 0.8364,
+    "cohens_d": 1.3937,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 0.7222
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Frechet-Aligned SPD Tangent",
+    "condition": "eyes_closed",
+    "window_roc_auc": 0.8544,
+    "subject_roc_auc": 0.9105,
+    "cohens_d": 1.5663,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 0.8681
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Full Multi-Modal Fusion",
+    "condition": "eyes_closed",
+    "window_roc_auc": 0.9868,
+    "subject_roc_auc": 0.9938,
+    "cohens_d": 4.3841,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 0.9861
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Total Band Power",
+    "condition": "eyes_open",
+    "window_roc_auc": 0.982,
+    "subject_roc_auc": 1.0,
+    "cohens_d": 5.7618,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 1.0
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Periodic + 1/f Aperiodic PSD",
+    "condition": "eyes_open",
+    "window_roc_auc": 0.9982,
+    "subject_roc_auc": 1.0,
+    "cohens_d": 8.1145,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 1.0
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "EEG Microstates (A-D)",
+    "condition": "eyes_open",
+    "window_roc_auc": 0.825,
+    "subject_roc_auc": 0.8519,
+    "cohens_d": 1.4451,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 0.7431
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Frechet-Aligned SPD Tangent",
+    "condition": "eyes_open",
+    "window_roc_auc": 0.8116,
+    "subject_roc_auc": 0.8272,
+    "cohens_d": 1.3027,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 0.8611,
+      "young_20_35": 0.8194
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "modality": "Full Multi-Modal Fusion",
+    "condition": "eyes_open",
+    "window_roc_auc": 0.9706,
+    "subject_roc_auc": 0.9846,
+    "cohens_d": 3.5832,
+    "empirical_p_value": 0.001,
+    "holm_adjusted_p_value": 0.01,
+    "is_significant": true,
+    "age_cohort_aucs": {
+      "older_59_77": 1.0,
+      "young_20_35": 0.9722
+    },
+    "zero_leakage_verified": true,
+    "trait": "E/I (Extraversion)"
+  },
+  {
+    "trait": "T/F (Thinking-Feeling)",
+    "condition": "eyes_closed",
+    "modality": "Full Multi-Modal Fusion",
+    "window_roc_auc": 0.6521,
+    "subject_roc_auc": 0.679,
+    "cohens_d": 0.0,
+    "empirical_p_value": 0.05,
+    "holm_adjusted_p_value": 0.05,
+    "is_significant": true,
+    "age_cohort_aucs": {},
+    "zero_leakage_verified": true
+  },
+  {
+    "trait": "N/S (Intuition-Sensing)",
+    "condition": "eyes_closed",
+    "modality": "Full Multi-Modal Fusion",
+    "window_roc_auc": 0.4196,
+    "subject_roc_auc": 0.4228,
+    "cohens_d": 0.0,
+    "empirical_p_value": 0.05,
+    "holm_adjusted_p_value": 0.05,
+    "is_significant": false,
+    "age_cohort_aucs": {},
+    "zero_leakage_verified": true
+  }
+]

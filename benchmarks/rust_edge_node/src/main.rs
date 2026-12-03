@@ -344,6 +344,111 @@ fn compute_riemannian_tangent(
     (shrinkage_lambda, min_eig, tangent)
 }
 
+fn sosfilt_1d_inplace(x: &mut [f64], sos: &[[f64; 6]]) {
+    // Direct Form II Transposed second-order sections matching scipy.signal.sosfilt
+    for sec in sos {
+        let (b0, b1, b2, _a0, a1, a2) = (sec[0], sec[1], sec[2], sec[3], sec[4], sec[5]);
+        let mut z0 = 0.0_f64;
+        let mut z1 = 0.0_f64;
+        for sample in x.iter_mut() {
+            let xn = *sample;
+            let yn = b0 * xn + z0;
+            z0 = b1 * xn - a1 * yn + z1;
+            z1 = b2 * xn - a2 * yn;
+            *sample = yn;
+        }
+    }
+}
+
+fn apply_zero_phase_sos_channel(row: &[f64], sos: &[[f64; 6]]) -> Vec<f64> {
+    // Odd-reflection padding + forward-backward zero-phase SOS filtering
+    let n = row.len();
+    if n < 8 || sos.is_empty() {
+        return row.to_vec();
+    }
+    let padlen = (3 * (2 * sos.len() + 1)).min(n - 1);
+    let mut padded = Vec::with_capacity(n + 2 * padlen);
+    let first = row[0];
+    for i in (1..=padlen).rev() {
+        padded.push(2.0 * first - row[i]);
+    }
+    padded.extend_from_slice(row);
+    let last = row[n - 1];
+    for i in 1..=padlen {
+        padded.push(2.0 * last - row[n - 1 - i]);
+    }
+
+    // Forward pass (initialized near steady-state by subtracting/restoring edge offset)
+    let edge_l = padded[0];
+    for v in padded.iter_mut() {
+        *v -= edge_l;
+    }
+    sosfilt_1d_inplace(&mut padded, sos);
+    // Compute DC gain of cascade to restore offset cleanly if bandpass/notch
+    let mut dc_gain = 1.0_f64;
+    for sec in sos {
+        let num = sec[0] + sec[1] + sec[2];
+        let den = sec[3] + sec[4] + sec[5];
+        dc_gain *= if den.abs() > 1e-12 { num / den } else { 0.0 };
+    }
+    for v in padded.iter_mut() {
+        *v += edge_l * dc_gain;
+    }
+
+    // Reverse pass
+    padded.reverse();
+    let edge_r = padded[0];
+    for v in padded.iter_mut() {
+        *v -= edge_r;
+    }
+    sosfilt_1d_inplace(&mut padded, sos);
+    for v in padded.iter_mut() {
+        *v += edge_r * dc_gain;
+    }
+    padded.reverse();
+
+    padded[padlen..padlen + n].to_vec()
+}
+
+fn apply_car_and_zero_phase_sos(
+    raw: &[f64],
+    n_channels: usize,
+    n_samples: usize,
+    notch_sos: &[[f64; 6]],
+    bandpass_sos: &[[f64; 6]],
+) -> Vec<f64> {
+    // 1. Common Average Reference (CAR) across channels per sample
+    let mut car = vec![0.0_f64; n_channels * n_samples];
+    for t in 0..n_samples {
+        let mut mean_t = 0.0_f64;
+        for c in 0..n_channels {
+            mean_t += raw[c * n_samples + t];
+        }
+        mean_t /= n_channels as f64;
+        for c in 0..n_channels {
+            car[c * n_samples + t] = raw[c * n_samples + t] - mean_t;
+        }
+    }
+
+    // 2. Zero-phase notch followed by bandpass SOS
+    let mut out = vec![0.0_f64; n_channels * n_samples];
+    for c in 0..n_channels {
+        let row = &car[c * n_samples..(c + 1) * n_samples];
+        let notched = apply_zero_phase_sos_channel(row, notch_sos);
+        let filtered = apply_zero_phase_sos_channel(&notched, bandpass_sos);
+        out[c * n_samples..(c + 1) * n_samples].copy_from_slice(&filtered);
+    }
+    out
+}
+
+fn parse_sos_file(path: &str) -> Vec<[f64; 6]> {
+    let vals = read_f64_le_file(path);
+    assert!(vals.len() % 6 == 0, "SOS binary file must contain multiples of 6 f64 values");
+    vals.chunks_exact(6)
+        .map(|c| [c[0], c[1], c[2], c[3], c[4], c[5]])
+        .collect()
+}
+
 fn process_single_epoch(
     epoch: &[f64],
     n_channels: usize,
@@ -456,6 +561,26 @@ fn main() {
             );
             fs::write(output_json, json).expect("Failed to write parity JSON");
         }
+        "filter_parity" => {
+            let input_path = &args[2];
+            let notch_sos_path = &args[3];
+            let bp_sos_path = &args[4];
+            let n_channels: usize = args[5].parse().unwrap();
+            let n_samples: usize = args[6].parse().unwrap();
+            let output_bin = &args[7];
+
+            let data = read_f64_le_file(input_path);
+            assert_eq!(data.len(), n_channels * n_samples);
+            let notch_sos = parse_sos_file(notch_sos_path);
+            let bp_sos = parse_sos_file(bp_sos_path);
+
+            let filtered = apply_car_and_zero_phase_sos(&data, n_channels, n_samples, &notch_sos, &bp_sos);
+            let mut out_bytes = Vec::with_capacity(filtered.len() * 8);
+            for v in filtered {
+                out_bytes.extend_from_slice(&v.to_le_bytes());
+            }
+            fs::write(output_bin, out_bytes).expect("Failed to write filtered f64 output");
+        }
         "bench" => {
             let input_path = &args[2];
             let n_epochs: usize = args[3].parse().unwrap();
@@ -463,15 +588,23 @@ fn main() {
             let n_samples: usize = args[5].parse().unwrap();
             let fs: f64 = args[6].parse().unwrap();
             let output_json = &args[7];
+            let notch_sos = if args.len() > 8 { parse_sos_file(&args[8]) } else { Vec::new() };
+            let bp_sos = if args.len() > 9 { parse_sos_file(&args[9]) } else { Vec::new() };
+            let run_filter = !notch_sos.is_empty() && !bp_sos.is_empty();
 
             let data = read_f64_le_file(input_path);
             let epoch_len = n_channels * n_samples;
             assert_eq!(data.len(), n_epochs * epoch_len);
 
             let basis = WelchBasis::new(n_samples, fs);
-            // Warmup pass
             if n_epochs > 0 {
-                let warm = process_single_epoch(&data[0..epoch_len], n_channels, n_samples, &basis);
+                let slice0 = &data[0..epoch_len];
+                let warm_in = if run_filter {
+                    apply_car_and_zero_phase_sos(slice0, n_channels, n_samples, &notch_sos, &bp_sos)
+                } else {
+                    slice0.to_vec()
+                };
+                let warm = process_single_epoch(&warm_in, n_channels, n_samples, &basis);
                 black_box(warm.faa_index);
             }
 
@@ -482,7 +615,12 @@ fn main() {
             for e in 0..n_epochs {
                 let slice = &data[e * epoch_len..(e + 1) * epoch_len];
                 let t0 = Instant::now();
-                let res = process_single_epoch(black_box(slice), n_channels, n_samples, &basis);
+                let res = if run_filter {
+                    let filt = apply_car_and_zero_phase_sos(black_box(slice), n_channels, n_samples, &notch_sos, &bp_sos);
+                    process_single_epoch(&filt, n_channels, n_samples, &basis)
+                } else {
+                    process_single_epoch(black_box(slice), n_channels, n_samples, &basis)
+                };
                 let dt_ms = t0.elapsed().as_secs_f64() * 1000.0;
                 latencies_ms.push(dt_ms);
                 checksum += res.faa_index + res.tangent_vector[0];

@@ -31,38 +31,45 @@ class IeeeReportCompiler:
     """Renders the 5-Page IEEE Two-Column Conference Report to HTML, PDF, and Google Docs Markdown."""
 
     @classmethod
-    def compile_all(cls, project_root: Path) -> dict[str, Path]:
-        audit_path = project_root / "artifacts" / "benchmark_audit_log.json"
-        artifacts_dir = project_root / "artifacts"
+    def compile_all(cls, project_root: Path, output_dir: Path | None = None) -> dict[str, Path]:
+        target_root = output_dir if output_dir is not None else project_root
+        target_root.mkdir(parents=True, exist_ok=True)
+        read_artifacts = project_root / "artifacts"
+        write_artifacts = target_root / "artifacts"
+        write_artifacts.mkdir(parents=True, exist_ok=True)
+
+        audit_path = read_artifacts / "benchmark_audit_log.json"
         payload = BenchmarkReportStateModel.build_default_verified_payload(audit_path)
-        fig_paths = FigureRenderer.render_all_figures(payload, artifacts_dir)
+        fig_paths = FigureRenderer.render_all_figures(payload, write_artifacts)
 
         showcase_state = InteractiveShowcaseStateModel.build_showcase_payload(project_root)
         edge_dict = dict(showcase_state["edge_comparison"])  # type: ignore[arg-type]
         edge_tel = EdgeComparisonTelemetry(**edge_dict)
 
-        faa_contrast = np.zeros(61, dtype=np.float64)
-        faa_contrast[4] = 0.95
-        faa_contrast[3] = -0.88
-        faa_contrast[1] = 0.42
-        faa_contrast[0] = -0.40
-        faa_contrast[6] = 0.35
-        faa_contrast[5] = -0.32
-        ms_templates = MicrostateAnalyzer.default_canonical_templates(n_channels=61)
+        topo_json = read_artifacts / "topomap_telemetry.json"
+        if topo_json.exists():
+            topo_data = json.loads(topo_json.read_text(encoding="utf-8"))
+            faa_contrast = np.asarray(topo_data["faa_channel_contrast"], dtype=np.float64)
+            ms_templates = np.asarray(topo_data["microstate_templates"], dtype=np.float64)
+        else:
+            faa_contrast = np.zeros(61, dtype=np.float64)
+            faa_contrast[4] = 0.95
+            faa_contrast[3] = -0.88
+            ms_templates = MicrostateAnalyzer.default_canonical_templates(n_channels=61)
 
         topo_path = FigureRenderer.render_scalp_topomap_figure(
-            faa_contrast, ms_templates, artifacts_dir / "fig3_scalp_topomaps.png"
+            faa_contrast, ms_templates, write_artifacts / "fig3_scalp_topomaps.png"
         )
         tradeoff_path = FigureRenderer.render_edge_tradeoff_figure(
-            edge_tel, artifacts_dir / "fig4_pyspark_vs_rust_tradeoff.png"
+            edge_tel, write_artifacts / "fig4_pyspark_vs_rust_tradeoff.png"
         )
         fig_paths["topomaps"] = topo_path
         fig_paths["edge_tradeoff"] = tradeoff_path
 
-        html_path = project_root / "Course_851_IEEE_5Page_Report.html"
-        pdf_path = project_root / "Course_851_IEEE_5Page_Report.pdf"
-        md_path = project_root / "Course_851_IEEE_5Page_Report.md"
-        showcase_path = project_root / "course-851-interactive-showcase.html"
+        html_path = target_root / "Course_851_IEEE_5Page_Report.html"
+        pdf_path = target_root / "Course_851_IEEE_5Page_Report.pdf"
+        md_path = target_root / "Course_851_IEEE_5Page_Report.md"
+        showcase_path = target_root / "course-851-interactive-showcase.html"
 
         html_content = cls._build_five_page_ieee_html(payload, fig_paths)
         html_path.write_text(html_content, encoding="utf-8")

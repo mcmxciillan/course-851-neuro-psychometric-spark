@@ -63,7 +63,7 @@ def test_ieee_report_payload_satisfies_all_11_course_requirements(tmp_path) -> N
     assert figs["fig1"].exists()
     assert figs["fig2"].exists()
 
-    outputs = IeeeReportCompiler.compile_all(PROJECT_ROOT)
+    outputs = IeeeReportCompiler.compile_all(PROJECT_ROOT, output_dir=tmp_path / "compiled")
     assert outputs["html"].exists()
     assert outputs["pdf"].exists()
     assert outputs["markdown"].exists()

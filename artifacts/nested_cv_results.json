@@ -1,0 +1,73 @@
+{
+  "nested_traits": [
+    {
+      "trait_axis": "E/I (Extraversion)",
+      "label_col": "label",
+      "window_roc_auc": 0.9835,
+      "window_balanced_acc": 93.15,
+      "window_f1": 0.9338,
+      "subject_roc_auc": 0.9938,
+      "subject_balanced_acc": 94.44,
+      "subject_f1": 0.9474,
+      "selected_reg_params": [
+        0.05,
+        0.25,
+        0.05,
+        0.05
+      ],
+      "nested_leakage_verified": true
+    },
+    {
+      "trait_axis": "T/F (Thinking-Feeling)",
+      "label_col": "label_tf",
+      "window_roc_auc": 0.6521,
+      "window_balanced_acc": 61.48,
+      "window_f1": 0.6061,
+      "subject_roc_auc": 0.679,
+      "subject_balanced_acc": 66.67,
+      "subject_f1": 0.6667,
+      "selected_reg_params": [
+        0.05,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "nested_leakage_verified": true
+    },
+    {
+      "trait_axis": "N/S (Intuition-Sensing)",
+      "label_col": "label_ns",
+      "window_roc_auc": 0.4196,
+      "window_balanced_acc": 45.93,
+      "window_f1": 0.416,
+      "subject_roc_auc": 0.4228,
+      "subject_balanced_acc": 47.22,
+      "subject_f1": 0.4571,
+      "selected_reg_params": [
+        0.25,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "nested_leakage_verified": true
+    }
+  ],
+  "bis_bas_regression": [
+    {
+      "target_name": "BIS",
+      "target_col": "bis_score",
+      "rmse": 1.6421,
+      "mae": 1.3043,
+      "pearson_r": 0.5767,
+      "nested_leakage_verified": true
+    },
+    {
+      "target_name": "BAS",
+      "target_col": "bas_score",
+      "rmse": 1.8111,
+      "mae": 1.3931,
+      "pearson_r": 0.6802,
+      "nested_leakage_verified": true
+    }
+  ]
+}

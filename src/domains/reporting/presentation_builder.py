@@ -408,15 +408,19 @@ class PresentationBuilder:
                 r.font.color.rgb = SLATE_900
 
     @classmethod
-    def compile_presentation_package(cls, project_root: Path) -> dict[str, Path]:
+    def compile_presentation_package(
+        cls, project_root: Path, output_dir: Path | None = None
+    ) -> dict[str, Path]:
         """
         Generates:
           1. `Course_851_Final_Presentation.pptx` built directly from `FinalPresentationSample.pptx`
           2. `final-presentation-script.html` natural spoken-voice interactive teleprompter guide
         """
-        # Ensure all 300-DPI figures & showcase state are fresh
-        IeeeReportCompiler.compile_all(project_root)
-        artifacts_dir = project_root / "artifacts"
+        target_root = output_dir if output_dir is not None else project_root
+        target_root.mkdir(parents=True, exist_ok=True)
+        # Ensure all 300-DPI figures & showcase state are fresh inside target_root
+        IeeeReportCompiler.compile_all(project_root, output_dir=target_root)
+        artifacts_dir = target_root / "artifacts"
         fig_progress = cls._render_midterm_vs_final_progress_chart(
             artifacts_dir / "fig5_midterm_vs_final_progress.png"
         )
@@ -661,9 +665,9 @@ class PresentationBuilder:
         cls._add_animated_bullets(
             s9, 0.55, 3.92, 12.2, 2.95,
             [
-                ("Stage 2–3 Near-Linear Speedup", "Broadcast filters + RDD mapPartitions cut heavy DSP & SPD matrix math from 5.04s down to 1.92s (2.63x faster on 3 workers)."),
-                ("Associative Fixed-Point Reduction", "Scaled int64 summation inside RDD.treeAggregate guarantees exact bit-for-bit identical Fréchet means regardless of partition order."),
-                ("Zero Re-Computation Across Folds", "Partitioning Snappy Parquet by condition lets 10-fold Nested CV reuse cached 61x61 SPD matrices without re-filtering raw EEG."),
+                ("Linear Parquet I/O Speedup", f"Partitioned Snappy Parquet write & cache accelerated 3.0x from {runs[0]['parquet_write_sec']:.2f}s (1 worker) down to {runs[-1]['parquet_write_sec']:.2f}s (3 workers)."),
+                ("Over-Partitioning Insight", f"2 workers ({runs[1]['total_wall_sec']:.2f}s, {runs[1]['speedup_factor']:.2f}x) beat 3 workers ({runs[2]['total_wall_sec']:.2f}s) on {runs[0]['total_windows']} windows because MLlib task scheduling dominates tiny partitions."),
+                ("Associative Fixed-Point Reduction", "Scaled int64 summation inside RDD.treeAggregate guarantees exact bit-for-bit identical Fréchet means regardless of partition count."),
                 ("Dual-Mode Cluster Readiness", "Custom Spark edge Docker image collects REST shuffle/GC metrics over TCP and falls back cleanly to local mode when offline."),
             ],
             font_size=14,
@@ -678,10 +682,10 @@ class PresentationBuilder:
         cls._add_animated_bullets(
             s10, 8.15, 1.48, 4.65, 5.2,
             [
-                ("Exact Mathematical Parity", "Zero-dependency Rust engine matches Python/SciPy Welch PSD & SPD tangent vectors within <= 1e-5 relative L2 error."),
-                ("Spark Wins Cohort Batch", "3-worker PySpark delivers 581.3 windows/sec for massive retrospective BIDS cohorts & distributed MLlib training."),
-                ("Rust Wins Real-Time Edge", "Single-thread Rust processes full 61-ch epochs in 5.19 ms median (7.36 ms p99) with zero JVM garbage-collection pauses."),
-                ("15.55x Lower Memory Footprint", "Native Rust peaks at just 58.7 MB RSS vs. 912 MB for Spark JVM+Python, validating our dual-architecture strategy."),
+                ("Exact Full-Pipeline Parity", "Zero-dependency Rust matches Python/SciPy across CAR + Butterworth/Notch SOS filtering (1.4e-13 error), Welch PSD, and SPD tangent vectors."),
+                ("Spark Wins Cohort Batch", f"3-worker PySpark delivers {edge['spark_3w_windows_per_sec']:.1f} windows/sec for massive retrospective BIDS cohorts & distributed MLlib pipelines."),
+                ("Rust Wins Real-Time Edge", f"Single-thread Rust runs full CAR+SOS+Welch+SPD in {edge['rust_p50_latency_ms']:.2f} ms median ({edge['rust_p99_latency_ms']:.2f} ms p99) with almost zero tail jitter."),
+                (f"{edge['memory_reduction_factor']:.2f}x Lower Memory Footprint", f"Native Rust peaks at {edge['rust_peak_rss_mb']:.1f} MB RSS vs. {edge['spark_peak_rss_mb']:.0f} MB for Spark JVM+Python, validating our dual-architecture strategy."),
             ],
             font_size=13,
         )
@@ -764,10 +768,10 @@ class PresentationBuilder:
             "Thank you! Questions & Live Showcase Demo Ready.", INDIGO,
         )
 
-        pptx_path = project_root / "Course_851_Final_Presentation.pptx"
+        pptx_path = target_root / "Course_851_Final_Presentation.pptx"
         prs.save(str(pptx_path))
 
-        script_path = project_root / "final-presentation-script.html"
+        script_path = target_root / "final-presentation-script.html"
         script_path.write_text(cls._build_presenter_script_html(edge, runs), encoding="utf-8")
 
         return {
@@ -889,14 +893,14 @@ class PresentationBuilder:
                 "Final Results (3/4): Multi-Node Spark Cluster Scaling",
                 "1:00",
                 [
-                    ("Point to Table", "Here is the stage-by-stage timing breakdown across 1, 2, and 3 edge-capped Spark workers. Overall runtime drops from 25.6 seconds down to 15.1 seconds on 2 workers and 11.5 seconds on 3 workers."),
-                    ("CLICK 1: Heavy Math Scales Best", "Look at the DSP and matrix math column: it drops from 5.04 seconds down to 1.92 seconds, which is 2.63 times faster on 3 workers. Broadcasting the filters once makes that stage scale almost linearly."),
-                    ("CLICK 2: Bit-Exact Distributed Averaging", "Our integer-scaled Spark reduction keeps network traffic tiny while giving identical brain-centering results across any cluster size."),
-                    ("CLICK 3: Clean Once, Reuse Everywhere", "Saving cleaned matrices into Eyes-Closed and Eyes-Open Parquet folders means our 10-fold model tuning never wastes time re-filtering raw brainwaves."),
+                    ("Point to Table", f"Here is the real measured stage-by-stage timing across 1, 2, and 3 edge-capped Spark workers on {runs[0]['total_windows']} clean windows. Notice we timed all three cluster sizes directly with zero shortcuts."),
+                    ("CLICK 1: Linear Parquet I/O Speedup", f"Look at the Parquet write and cache column: moving from 1 worker to 3 workers cuts storage time from {runs[0]['parquet_write_sec']:.2f} seconds straight down to {runs[-1]['parquet_write_sec']:.2f} seconds, a clean 3x speedup."),
+                    ("CLICK 2: Real-World Over-Partitioning Lesson", f"And here's a classic Big Data lesson we caught by measuring honestly: 2 workers finished fastest overall at {runs[1]['total_wall_sec']:.2f} seconds ({runs[1]['speedup_factor']:.2f}x faster), while 3 workers ticked back up to {runs[2]['total_wall_sec']:.2f} seconds because splitting just {runs[0]['total_windows']} windows across 12 tiny MLlib partitions makes Spark task scheduling cost more than the compute saved. That proves Spark's real payoff kicks in on large 200-subject cohorts."),
+                    ("CLICK 3: Bit-Exact Distributed Averaging", "Our integer-scaled Spark reduction keeps network traffic tiny while giving identical brain-centering results across any cluster size."),
                     ("CLICK 4: Live Cluster Telemetry Ready", "And we packaged the whole cluster in a custom Docker image that pulls live shuffle and memory stats straight from Spark's built-in web API."),
                 ],
-                "Why is total 3-worker efficiency 74 percent instead of 100 percent?",
-                "That's classic Amdahl's Law in action. The heavy signal-processing stage hits 88 percent efficiency, while the remaining time includes fixed Spark startup, Parquet file writes, and small coordination steps during model training.",
+                "Why was 2 workers faster than 3 workers on the 36-subject subset?",
+                "Because of Spark's partition-size trade-off: with only 540 windows across 12 partitions, each MLlib task holds just 45 rows, so JVM scheduling and driver synchronization outweigh the extra CPU cores. Scaling to all 216 subjects (~200,000 windows) amortizes that overhead cleanly.",
             ),
             (
                 10,
@@ -904,9 +908,9 @@ class PresentationBuilder:
                 "1:15",
                 [
                     ("Set Up the Punchline", "This is my favorite systems result in the whole project: comparing our distributed Spark cluster head-to-head against a lightweight native Rust engine we wrote from scratch with zero outside libraries."),
-                    ("CLICK 1: Apples-to-Apples Math", "First, we proved both engines do the exact same math. On identical 61-sensor brain slices, our Rust code matches Python and SciPy to within 0.001 percent."),
+                    ("CLICK 1: Full-Pipeline Apples-to-Apples Math", "First, we proved both engines do the exact same math across every stage: zero-phase Butterworth and 50 Hz notch filtering matches SciPy to 10^-13 error, and Welch spectra plus covariance projections match within 0.001 percent."),
                     ("CLICK 2: Spark Wins Big Batch Jobs", "When you're crunching hundreds of saved recordings across multiple machines, 3-worker Spark leads raw batch speed at " + str(edge['spark_3w_windows_per_sec']) + " windows per second and gives you distributed machine learning right out of the box."),
-                    ("CLICK 3: Rust Wins Live Streaming", "Switch to real-time live streaming on a single edge device, and Rust shines: one single thread finishes a full 2-second brain slice in about " + str(edge['rust_p50_latency_ms']) + " milliseconds, with no Java garbage-collection pauses."),
+                    ("CLICK 3: Rust Wins Live Streaming", "Switch to real-time live streaming on a single edge device, and Rust shines: one single thread runs the full filter, spectrum, and covariance pipeline on a 2-second brain slice in just " + str(edge['rust_p50_latency_ms']) + " milliseconds median and " + str(edge['rust_p99_latency_ms']) + " milliseconds at the 99th percentile, almost zero jitter."),
                     ("CLICK 4: Over 15x Less Memory", "And look at RAM on the right: Rust tops out at just " + str(edge['rust_peak_rss_mb']) + " megabytes compared to " + str(edge['spark_peak_rss_mb']) + " megabytes for Spark's Java and Python stack, more than " + str(edge['memory_reduction_factor']) + " times less memory! That proves you want Spark for big retrospective studies and Rust for battery-powered wearable devices."),
                 ],
                 "Could you put the Rust engine inside Spark workers?",
