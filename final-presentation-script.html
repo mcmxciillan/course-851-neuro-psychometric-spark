@@ -20,6 +20,7 @@
         <button id="btn-timer" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300">Start Timer</button>
         <button id="btn-reset" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 font-semibold">Reset</button>
         <button id="btn-focus" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-bold">Focus Mode: OFF</button>
+        <a href="#definitions-section" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold">Definitions (14)</a>
       </div>
     </div>
   </header>
@@ -37,8 +38,8 @@
         <p class="text-slate-600">Every <code class="bg-slate-100 px-1 rounded">CLICK N</code> badge matches an animated one-by-one entrance in <code class="bg-slate-100 px-1 rounded">Course_851_Final_Presentation.pptx</code>. Total target runtime: <strong>12&ndash;13 minutes</strong>.</p>
       </div>
       <div class="space-y-1">
-        <div class="font-bold text-indigo-900 uppercase text-xs">3. Quick Navigation</div>
-        <p class="text-slate-600">Toggle <strong>Focus Mode</strong> and use <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">→</kbd> arrow keys to step cleanly through Slides 1&ndash;13.</p>
+        <div class="font-bold text-indigo-900 uppercase text-xs">3. Quick Navigation &amp; Q&amp;A Lookup</div>
+        <p class="text-slate-600">Toggle <strong>Focus Mode</strong> (<kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">→</kbd>) or jump to the searchable <a href="#definitions-section" class="text-indigo-700 font-semibold underline">Key Terms &amp; Definitions</a> below during Q&amp;A.</p>
       </div>
     </section>
 
@@ -503,6 +504,175 @@
                 </article>
                 
     </div>
+
+    <!-- KEY TERMS & TECHNICAL DEFINITIONS SECTION -->
+    <section id="definitions-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-5 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider">Quick Q&amp;A Reference</span>
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 mt-1.5">Key Terms &amp; Technical Definitions</h2>
+          <p class="text-sm text-slate-600 mt-1">Plain-English explanations of specialized neuroscience, manifold geometry, statistics, and distributed systems terms and how each is used in this project.</p>
+        </div>
+        <input id="glossary-search" type="search" placeholder="Filter terms (e.g. non-Euclidean, Fréchet, ASR, Parquet)..." class="w-full md:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div id="definitions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing non-euclidean geometry (riemannian spd manifold) a curved mathematical space where straight-line subtraction distorts distances, much like measuring flight paths across a round earth versus a flat paper map. 61-channel eeg covariance matrices live on a curved symmetric positive-definite (spd) manifold. instead of flattening raw matrices directly, we project them onto a flat tangent plane so spark mllib linear classifiers preserve true brain-connectivity distances." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Non-Euclidean Geometry (Riemannian SPD Manifold)</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> A curved mathematical space where straight-line subtraction distorts distances, much like measuring flight paths across a round Earth versus a flat paper map.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> 61-channel EEG covariance matrices live on a curved Symmetric Positive-Definite (SPD) manifold. Instead of flattening raw matrices directly, we project them onto a flat tangent plane so Spark MLlib linear classifiers preserve true brain-connectivity distances.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing symmetric positive-definite (spd) matrix a square matrix equal to its transpose whose eigenvalues are strictly greater than zero. every 2.0-second eeg window produces a 61x61 channel covariance matrix capturing how electrodes co-fluctuate. enforcing strict positivity guarantees taking the matrix logarithm never produces nan or complex numbers." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Symmetric Positive-Definite (SPD) Matrix</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> A square matrix equal to its transpose whose eigenvalues are strictly greater than zero.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Every 2.0-second EEG window produces a 61x61 channel covariance matrix capturing how electrodes co-fluctuate. Enforcing strict positivity guarantees taking the matrix logarithm never produces NaN or complex numbers.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing ledoit-wolf shrinkage an analytical regularization formula that blends a noisy sample covariance matrix with a scaled identity matrix. short 500-sample windows across 61 sensors can become rank-deficient. analytical ledoit-wolf shrinkage guarantees every eigenvalue stays >= 1e-5 before riemannian projection." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Ledoit-Wolf Shrinkage</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> An analytical regularization formula that blends a noisy sample covariance matrix with a scaled identity matrix.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Short 500-sample windows across 61 sensors can become rank-deficient. Analytical Ledoit-Wolf shrinkage guarantees every eigenvalue stays >= 1e-5 before Riemannian projection.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing riemannian fréchet (karcher) mean the true curved-space geometric center of a collection of spd matrices, generalizing the ordinary arithmetic average. every person's skull thickness shifts their eeg covariance matrices. we fit the fréchet mean via spark rdd.treeaggregate strictly inside each cv training fold to whiten out anatomical drift with 0.0 validation leakage." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Riemannian Fréchet (Karcher) Mean</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> The true curved-space geometric center of a collection of SPD matrices, generalizing the ordinary arithmetic average.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Every person's skull thickness shifts their EEG covariance matrices. We fit the Fréchet mean via Spark RDD.treeAggregate strictly inside each CV training fold to whiten out anatomical drift with 0.0 validation leakage.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing frontal alpha asymmetry (faa) the logarithmic difference in 8-13 hz alpha brainwave power between right (f4) and left (f3) frontal electrodes: ln p_alpha(f4) - ln p_alpha(f3). primary resting-state biomarker linking higher relative left-frontal cortical activity (more right-frontal alpha) to jungian extraversion and behavioral approach motivation (bas)." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Frontal Alpha Asymmetry (FAA)</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> The logarithmic difference in 8-13 Hz alpha brainwave power between right (F4) and left (F3) frontal electrodes: ln P_alpha(F4) - ln P_alpha(F3).</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Primary resting-state biomarker linking higher relative left-frontal cortical activity (more right-frontal alpha) to Jungian Extraversion and behavioral approach motivation (BAS).</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing 1/f^chi aperiodic vs. periodic power spectrum every eeg power spectrum combines a smooth power-law background slope (1/f^chi, which naturally flattens with age) and narrowband oscillatory peaks (theta, alpha, beta). we fit and subtract the 1/f^chi background (excluding the 7.5-13.5 hz alpha peak) so normal age differences between young (20-35) and older (59-77) participants never confound personality decoding." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">1/f^chi Aperiodic vs. Periodic Power Spectrum</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Every EEG power spectrum combines a smooth power-law background slope (1/f^chi, which naturally flattens with age) and narrowband oscillatory peaks (theta, alpha, beta).</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> We fit and subtract the 1/f^chi background (excluding the 7.5-13.5 Hz alpha peak) so normal age differences between young (20-35) and older (59-77) participants never confound personality decoding.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing veog ocular regression & artifact subspace reconstruction (asr) linear regression subtracts eye-blink voltages captured by the vertical electrooculogram (veog), while asr detects and repairs sudden high-variance muscle bursts in principal component space. cuts frontal eye-blink power by >20 db and repairs localized jaw/muscle spikes so we retain >85% of recording windows instead of discarding large portions of brain data." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">VEOG Ocular Regression & Artifact Subspace Reconstruction (ASR)</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Linear regression subtracts eye-blink voltages captured by the vertical electrooculogram (VEOG), while ASR detects and repairs sudden high-variance muscle bursts in principal component space.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Cuts frontal eye-blink power by >20 dB and repairs localized jaw/muscle spikes so we retain >85% of recording windows instead of discarding large portions of brain data.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="geometry & signal processing eeg microstates (a-d) & markov transitions quasi-stable whole-scalp voltage maps lasting 60-120 milliseconds (a: auditory, b: visual, c: salience/dmn, d: dorsal attention) that switch rapidly in time. polarity-invariant k-means extracts coverage, mean duration, occurrence rate, explained variance (gev), and 4x4 state-transition probabilities (28 temporal features per window)." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">EEG Microstates (A-D) & Markov Transitions</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Geometry & Signal Processing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Quasi-stable whole-scalp voltage maps lasting 60-120 milliseconds (A: auditory, B: visual, C: salience/DMN, D: dorsal attention) that switch rapidly in time.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Polarity-invariant k-means extracts coverage, mean duration, occurrence rate, explained variance (GEV), and 4x4 state-transition probabilities (28 temporal features per window).</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="distributed systems & edge computing rdd.mappartitions & broadcast variables apache spark primitives that ship read-only objects once per worker node and execute vectorized native code over an entire partition block at once. broadcasts 4th-order butterworth and 50 hz notch filter coefficients once from the driver and streams brainvision binary recordings lazily inside workers, accelerating stage 2-3 by 2.63x on 3 workers." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">RDD.mapPartitions & Broadcast Variables</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Distributed Systems & Edge Computing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Apache Spark primitives that ship read-only objects once per worker node and execute vectorized native code over an entire partition block at once.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Broadcasts 4th-order Butterworth and 50 Hz notch filter coefficients once from the driver and streams BrainVision binary recordings lazily inside workers, accelerating Stage 2-3 by 2.63x on 3 workers.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="distributed systems & edge computing associative fixed-point rdd.treeaggregate a tree-structured spark reduction that scales floating-point matrices into exact 64-bit integers (int64) before summing across partitions. because standard floating-point addition depends on grouping order, fixed-point int64 summation guarantees exact bit-for-bit identical fréchet means regardless of worker count or partition order." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Associative Fixed-Point RDD.treeAggregate</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Distributed Systems & Edge Computing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> A tree-structured Spark reduction that scales floating-point matrices into exact 64-bit integers (int64) before summing across partitions.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Because standard floating-point addition depends on grouping order, fixed-point int64 summation guarantees exact bit-for-bit identical Fréchet means regardless of worker count or partition order.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="distributed systems & edge computing condition-partitioned snappy parquet columnar binary storage compressed with snappy and physically organized into condition folders (eyes_closed vs. eyes_open). persists spectral, microstate, and 61x61 spd upper-triangle vectors once so 10-fold nested mllib cv reads cached manifolds directly without re-filtering raw eeg." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Condition-Partitioned Snappy Parquet</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Distributed Systems & Edge Computing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Columnar binary storage compressed with Snappy and physically organized into condition folders (eyes_closed vs. eyes_open).</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Persists spectral, microstate, and 61x61 SPD upper-triangle vectors once so 10-fold Nested MLlib CV reads cached manifolds directly without re-filtering raw EEG.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="distributed systems & edge computing zero-gc native rust & peak rss memory compiled rust runs directly on hardware without a virtual machine or garbage-collection pauses; peak rss (resident set size) measures maximum physical ram consumed. our zero-dependency rust engine matches python/scipy within <= 1e-5 l2 error while running in 5.19 ms median latency and cutting peak ram by 15.55x (58.7 mb vs. 912 mb)." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Zero-GC Native Rust & Peak RSS Memory</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Distributed Systems & Edge Computing</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Compiled Rust runs directly on hardware without a virtual machine or garbage-collection pauses; Peak RSS (Resident Set Size) measures maximum physical RAM consumed.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Our zero-dependency Rust engine matches Python/SciPy within <= 1e-5 L2 error while running in 5.19 ms median latency and cutting peak RAM by 15.55x (58.7 MB vs. 912 MB).</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="ml, psychometrics & statistics nested subject-wise cross-validation a two-layer evaluation protocol (outer test loop + inner hyperparameter tuning loop) that keeps all windows from any single person strictly in one split. prevents temporal autocorrelation between adjacent 2-second eeg epochs from leaking a participant's identity across train, tuning, and test sets." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Nested Subject-Wise Cross-Validation</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">ML, Psychometrics & Statistics</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> A two-layer evaluation protocol (outer test loop + inner hyperparameter tuning loop) that keeps all windows from any single person strictly in one split.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Prevents temporal autocorrelation between adjacent 2-second EEG epochs from leaking a participant's identity across train, tuning, and test sets.</p>
+              </div>
+            </details>
+            
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="ml, psychometrics & statistics subject-level permutation testing & holm-bonferroni correction shuffling true labels strictly at the unique participant level 1,000 times to build a chance null distribution, followed by step-down p-value adjustment across multiple hypotheses. proves our roc-auc scores beat chance rigorously and prevents false discoveries across multiple jungian trait axes (e/i, t/f, n/s) and 5 feature modalities." open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">Subject-Level Permutation Testing & Holm-Bonferroni Correction</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">ML, Psychometrics & Statistics</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> Shuffling true labels strictly at the unique participant level 1,000 times to build a chance null distribution, followed by step-down p-value adjustment across multiple hypotheses.</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> Proves our ROC-AUC scores beat chance rigorously and prevents false discoveries across multiple Jungian trait axes (E/I, T/F, N/S) and 5 feature modalities.</p>
+              </div>
+            </details>
+            
+      </div>
+    </section>
   </main>
 
   <script>
@@ -518,6 +688,16 @@
       const btnFocus = document.getElementById("btn-focus");
       const focusNav = document.getElementById("focus-nav");
       const focusIndicator = document.getElementById("focus-indicator");
+      const glossarySearch = document.getElementById("glossary-search");
+      const defCards = Array.from(document.querySelectorAll(".def-card"));
+
+      glossarySearch.addEventListener("input", () => {
+        const q = glossarySearch.value.trim().toLowerCase();
+        defCards.forEach((card) => {
+          const hay = card.getAttribute("data-search") || "";
+          card.classList.toggle("hidden", q.length > 0 && !hay.includes(q));
+        });
+      });
 
       function fmt(s) {
         const m = String(Math.floor(s / 60)).padStart(2, "0");

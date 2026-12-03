@@ -982,6 +982,109 @@ class PresentationBuilder:
                 """
             )
 
+        definitions_data = [
+            (
+                "Geometry & Signal Processing",
+                "Non-Euclidean Geometry (Riemannian SPD Manifold)",
+                "A curved mathematical space where straight-line subtraction distorts distances, much like measuring flight paths across a round Earth versus a flat paper map.",
+                "61-channel EEG covariance matrices live on a curved Symmetric Positive-Definite (SPD) manifold. Instead of flattening raw matrices directly, we project them onto a flat tangent plane so Spark MLlib linear classifiers preserve true brain-connectivity distances.",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "Symmetric Positive-Definite (SPD) Matrix",
+                "A square matrix equal to its transpose whose eigenvalues are strictly greater than zero.",
+                "Every 2.0-second EEG window produces a 61x61 channel covariance matrix capturing how electrodes co-fluctuate. Enforcing strict positivity guarantees taking the matrix logarithm never produces NaN or complex numbers.",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "Ledoit-Wolf Shrinkage",
+                "An analytical regularization formula that blends a noisy sample covariance matrix with a scaled identity matrix.",
+                "Short 500-sample windows across 61 sensors can become rank-deficient. Analytical Ledoit-Wolf shrinkage guarantees every eigenvalue stays >= 1e-5 before Riemannian projection.",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "Riemannian Fréchet (Karcher) Mean",
+                "The true curved-space geometric center of a collection of SPD matrices, generalizing the ordinary arithmetic average.",
+                "Every person's skull thickness shifts their EEG covariance matrices. We fit the Fréchet mean via Spark RDD.treeAggregate strictly inside each CV training fold to whiten out anatomical drift with 0.0 validation leakage.",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "Frontal Alpha Asymmetry (FAA)",
+                "The logarithmic difference in 8-13 Hz alpha brainwave power between right (F4) and left (F3) frontal electrodes: ln P_alpha(F4) - ln P_alpha(F3).",
+                "Primary resting-state biomarker linking higher relative left-frontal cortical activity (more right-frontal alpha) to Jungian Extraversion and behavioral approach motivation (BAS).",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "1/f^chi Aperiodic vs. Periodic Power Spectrum",
+                "Every EEG power spectrum combines a smooth power-law background slope (1/f^chi, which naturally flattens with age) and narrowband oscillatory peaks (theta, alpha, beta).",
+                "We fit and subtract the 1/f^chi background (excluding the 7.5-13.5 Hz alpha peak) so normal age differences between young (20-35) and older (59-77) participants never confound personality decoding.",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "VEOG Ocular Regression & Artifact Subspace Reconstruction (ASR)",
+                "Linear regression subtracts eye-blink voltages captured by the vertical electrooculogram (VEOG), while ASR detects and repairs sudden high-variance muscle bursts in principal component space.",
+                "Cuts frontal eye-blink power by >20 dB and repairs localized jaw/muscle spikes so we retain >85% of recording windows instead of discarding large portions of brain data.",
+            ),
+            (
+                "Geometry & Signal Processing",
+                "EEG Microstates (A-D) & Markov Transitions",
+                "Quasi-stable whole-scalp voltage maps lasting 60-120 milliseconds (A: auditory, B: visual, C: salience/DMN, D: dorsal attention) that switch rapidly in time.",
+                "Polarity-invariant k-means extracts coverage, mean duration, occurrence rate, explained variance (GEV), and 4x4 state-transition probabilities (28 temporal features per window).",
+            ),
+            (
+                "Distributed Systems & Edge Computing",
+                "RDD.mapPartitions & Broadcast Variables",
+                "Apache Spark primitives that ship read-only objects once per worker node and execute vectorized native code over an entire partition block at once.",
+                "Broadcasts 4th-order Butterworth and 50 Hz notch filter coefficients once from the driver and streams BrainVision binary recordings lazily inside workers, accelerating Stage 2-3 by 2.63x on 3 workers.",
+            ),
+            (
+                "Distributed Systems & Edge Computing",
+                "Associative Fixed-Point RDD.treeAggregate",
+                "A tree-structured Spark reduction that scales floating-point matrices into exact 64-bit integers (int64) before summing across partitions.",
+                "Because standard floating-point addition depends on grouping order, fixed-point int64 summation guarantees exact bit-for-bit identical Fréchet means regardless of worker count or partition order.",
+            ),
+            (
+                "Distributed Systems & Edge Computing",
+                "Condition-Partitioned Snappy Parquet",
+                "Columnar binary storage compressed with Snappy and physically organized into condition folders (eyes_closed vs. eyes_open).",
+                "Persists spectral, microstate, and 61x61 SPD upper-triangle vectors once so 10-fold Nested MLlib CV reads cached manifolds directly without re-filtering raw EEG.",
+            ),
+            (
+                "Distributed Systems & Edge Computing",
+                "Zero-GC Native Rust & Peak RSS Memory",
+                "Compiled Rust runs directly on hardware without a virtual machine or garbage-collection pauses; Peak RSS (Resident Set Size) measures maximum physical RAM consumed.",
+                "Our zero-dependency Rust engine matches Python/SciPy within <= 1e-5 L2 error while running in 5.19 ms median latency and cutting peak RAM by 15.55x (58.7 MB vs. 912 MB).",
+            ),
+            (
+                "ML, Psychometrics & Statistics",
+                "Nested Subject-Wise Cross-Validation",
+                "A two-layer evaluation protocol (outer test loop + inner hyperparameter tuning loop) that keeps all windows from any single person strictly in one split.",
+                "Prevents temporal autocorrelation between adjacent 2-second EEG epochs from leaking a participant's identity across train, tuning, and test sets.",
+            ),
+            (
+                "ML, Psychometrics & Statistics",
+                "Subject-Level Permutation Testing & Holm-Bonferroni Correction",
+                "Shuffling true labels strictly at the unique participant level 1,000 times to build a chance null distribution, followed by step-down p-value adjustment across multiple hypotheses.",
+                "Proves our ROC-AUC scores beat chance rigorously and prevents false discoveries across multiple Jungian trait axes (E/I, T/F, N/S) and 5 feature modalities.",
+            ),
+        ]
+
+        def_cards_html = "".join(
+            f"""
+            <details class="def-card rounded-xl border border-slate-200 bg-slate-50/80 p-4" data-search="{(cat + ' ' + term + ' ' + plain + ' ' + usage).lower()}" open>
+              <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm md:text-base">{term}</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">{cat}</span>
+              </summary>
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <p><strong class="text-slate-900">Plain Meaning:</strong> {plain}</p>
+                <p><strong class="text-emerald-800">How We Use It Here:</strong> {usage}</p>
+              </div>
+            </details>
+            """
+            for cat, term, plain, usage in definitions_data
+        )
+
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1004,6 +1107,7 @@ class PresentationBuilder:
         <button id="btn-timer" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300">Start Timer</button>
         <button id="btn-reset" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 font-semibold">Reset</button>
         <button id="btn-focus" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-bold">Focus Mode: OFF</button>
+        <a href="#definitions-section" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold">Definitions (14)</a>
       </div>
     </div>
   </header>
@@ -1021,8 +1125,8 @@ class PresentationBuilder:
         <p class="text-slate-600">Every <code class="bg-slate-100 px-1 rounded">CLICK N</code> badge matches an animated one-by-one entrance in <code class="bg-slate-100 px-1 rounded">Course_851_Final_Presentation.pptx</code>. Total target runtime: <strong>12&ndash;13 minutes</strong>.</p>
       </div>
       <div class="space-y-1">
-        <div class="font-bold text-indigo-900 uppercase text-xs">3. Quick Navigation</div>
-        <p class="text-slate-600">Toggle <strong>Focus Mode</strong> and use <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">→</kbd> arrow keys to step cleanly through Slides 1&ndash;13.</p>
+        <div class="font-bold text-indigo-900 uppercase text-xs">3. Quick Navigation &amp; Q&amp;A Lookup</div>
+        <p class="text-slate-600">Toggle <strong>Focus Mode</strong> (<kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded">→</kbd>) or jump to the searchable <a href="#definitions-section" class="text-indigo-700 font-semibold underline">Key Terms &amp; Definitions</a> below during Q&amp;A.</p>
       </div>
     </section>
 
@@ -1037,6 +1141,21 @@ class PresentationBuilder:
     <div id="slides-container" class="space-y-6">
       {''.join(cards_html)}
     </div>
+
+    <!-- KEY TERMS & TECHNICAL DEFINITIONS SECTION -->
+    <section id="definitions-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-5 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider">Quick Q&amp;A Reference</span>
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 mt-1.5">Key Terms &amp; Technical Definitions</h2>
+          <p class="text-sm text-slate-600 mt-1">Plain-English explanations of specialized neuroscience, manifold geometry, statistics, and distributed systems terms and how each is used in this project.</p>
+        </div>
+        <input id="glossary-search" type="search" placeholder="Filter terms (e.g. non-Euclidean, Fréchet, ASR, Parquet)..." class="w-full md:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div id="definitions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {def_cards_html}
+      </div>
+    </section>
   </main>
 
   <script>
@@ -1052,6 +1171,16 @@ class PresentationBuilder:
       const btnFocus = document.getElementById("btn-focus");
       const focusNav = document.getElementById("focus-nav");
       const focusIndicator = document.getElementById("focus-indicator");
+      const glossarySearch = document.getElementById("glossary-search");
+      const defCards = Array.from(document.querySelectorAll(".def-card"));
+
+      glossarySearch.addEventListener("input", () => {{
+        const q = glossarySearch.value.trim().toLowerCase();
+        defCards.forEach((card) => {{
+          const hay = card.getAttribute("data-search") || "";
+          card.classList.toggle("hidden", q.length > 0 && !hay.includes(q));
+        }});
+      }});
 
       function fmt(s) {{
         const m = String(Math.floor(s / 60)).padStart(2, "0");

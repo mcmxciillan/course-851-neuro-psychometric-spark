@@ -193,3 +193,5 @@ def test_final_presentation_deck_animations_zero_code_and_html_script() -> None:
     assert "Focus Mode" in script_text
     assert "<details" in script_text
     assert "—" not in script_text and "&mdash;" not in script_text
+    assert 'id="definitions-section"' in script_text
+    assert "Non-Euclidean Geometry" in script_text
