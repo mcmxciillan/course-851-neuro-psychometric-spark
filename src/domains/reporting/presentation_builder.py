@@ -476,7 +476,7 @@ class PresentationBuilder:
         tf_m = tb_meta.text_frame
         tf_m.word_wrap = True
         meta_lines = [
-            ("Presenter & Team Lead:", "Corey McMillan — Ph.D. Student (Solo Principal Investigator)"),
+            ("Presenter & Team Lead:", "Corey McMillan, Ph.D. Student (Solo Principal Investigator)"),
             ("Baseline Literature:", "Babayan et al. (Sci. Data 2019)  •  Pacheco et al. (NeuroImage 2024)  •  Barachant et al. (IEEE TBME 2012)"),
             ("Date:", "December 4, 2026"),
         ]
@@ -502,9 +502,9 @@ class PresentationBuilder:
             s2, 0.55, 1.45, 7.25, 5.2,
             [
                 ("Scientific Goal", "Decode Carl Jung's enduring attitudes (Extraversion/Introversion, Thinking/Feeling, Intuition/Sensing) directly from resting brainwaves."),
-                ("Volume & Velocity", "MPI-Leipzig LEMON (OpenNeuro ds000221) spans 216 adults x 62 channels @ 250 Hz — over 3.21 billion voltage samples."),
+                ("Volume & Velocity", "MPI-Leipzig LEMON (OpenNeuro ds000221) spans 216 adults x 62 channels @ 250 Hz, totaling over 3.21 billion voltage samples."),
                 ("Variety & Veracity", "Fuses noisy microvolt streams, curved 61x61 covariance manifolds, millisecond microstates, and NEO-FFI / BIS-BAS psychometrics."),
-                ("Biometric Sovereignty", "EEG acts as an immutable 'brainprint' — raw neural waves must stay on local edge nodes, never uploaded to public clouds."),
+                ("Biometric Sovereignty", "EEG acts as an immutable 'brainprint'; raw neural waves must stay on local edge nodes and never leave for public clouds."),
             ],
             font_size=16,
         )
@@ -568,10 +568,10 @@ class PresentationBuilder:
         cls._add_animated_bullets(
             s5, 0.55, 4.08, 12.2, 2.8,
             [
-                ("Scenario A — Horizontal Cluster Scaling", "Measure stage latency, speedup S(N), and parallel efficiency across 1, 2, and 3 edge-capped workers (2 vCPUs, 2 GB RAM each)."),
-                ("Scenario B — 5-Modality Neuro-Ablations", "Isolate Band Power, 1/f Periodic PSD, Microstates A–D, Fréchet SPD Tangent, and Full Fusion across Eyes-Closed vs. Eyes-Open."),
-                ("Scenario C — Multi-Trait & Age Generalization", "Test across Jungian E/I, T/F, N/S dichotomies, continuous BIS/BAS regression, and Young (20–35) vs. Older (59–77) subgroups."),
-                ("Scenario D — Dual-Engine Edge Trade-Off", "Benchmark containerized PySpark batch throughput directly against a zero-dependency native Rust streaming engine on identical epochs."),
+                ("Scenario A: Horizontal Cluster Scaling", "Measure stage latency, speedup S(N), and parallel efficiency across 1, 2, and 3 edge-capped workers (2 vCPUs, 2 GB RAM each)."),
+                ("Scenario B: 5-Modality Neuro-Ablations", "Isolate Band Power, 1/f Periodic PSD, Microstates A–D, Fréchet SPD Tangent, and Full Fusion across Eyes-Closed vs. Eyes-Open."),
+                ("Scenario C: Multi-Trait & Age Generalization", "Test across Jungian E/I, T/F, N/S dichotomies, continuous BIS/BAS regression, and Young (20–35) vs. Older (59–77) subgroups."),
+                ("Scenario D: Dual-Engine Edge Trade-Off", "Benchmark containerized PySpark batch throughput directly against a zero-dependency native Rust streaming engine on identical epochs."),
             ],
             font_size=14,
         )
@@ -586,7 +586,7 @@ class PresentationBuilder:
             s6, 7.80, 1.55, 5.0, 5.1,
             [
                 ("M1 Scope", "36-subject calibrated LEMON cohort (1,116 clean windows) persisted in 38.99 MB Snappy Parquet."),
-                ("Scaling Proof", "Cut runtime from 25.62s (1 worker) to 11.49s (3 workers) — 2.23x speedup & 74.3% parallel efficiency."),
+                ("Scaling Proof", "Cut runtime from 25.62s (1 worker) to 11.49s (3 workers), achieving 2.23x speedup and 74.3% parallel efficiency."),
                 ("Initial Classification", "Verified zero-leakage Subject-Wise CV on binary Extraversion/Introversion using identity-referenced SPD."),
                 ("Gaps Identified at Mid-Term", "Needed real BIDS parsing, VEOG/ASR & 1/f cleaning, fold-isolated Fréchet alignment, microstates, permutations, and Rust edge profiling."),
             ],
@@ -681,7 +681,7 @@ class PresentationBuilder:
                 ("Exact Mathematical Parity", "Zero-dependency Rust engine matches Python/SciPy Welch PSD & SPD tangent vectors within <= 1e-5 relative L2 error."),
                 ("Spark Wins Cohort Batch", "3-worker PySpark delivers 581.3 windows/sec for massive retrospective BIDS cohorts & distributed MLlib training."),
                 ("Rust Wins Real-Time Edge", "Single-thread Rust processes full 61-ch epochs in 5.19 ms median (7.36 ms p99) with zero JVM garbage-collection pauses."),
-                ("15.55x Lower Memory Footprint", "Native Rust peaks at just 58.7 MB RSS vs. 912 MB for Spark JVM+Python — validating our dual-architecture strategy."),
+                ("15.55x Lower Memory Footprint", "Native Rust peaks at just 58.7 MB RSS vs. 912 MB for Spark JVM+Python, validating our dual-architecture strategy."),
             ],
             font_size=13,
         )
@@ -694,10 +694,10 @@ class PresentationBuilder:
         cls._add_animated_bullets(
             s11, 0.55, 1.45, 7.6, 5.3,
             [
-                ("Core Challenge 1 — JVM Heap OOM", "MLlib PCA on 2,265-D tangent vectors exploded O(D^2) covariance memory; solved via O(D) L-BFGS + curated subspace slicing."),
-                ("Core Challenge 2 — Subtle Manifold Leakage", "Global covariance centering leaks test subjects; solved via custom fold-isolated Spark Estimator + associative treeAggregate."),
+                ("Core Challenge 1: JVM Heap OOM", "MLlib PCA on 2,265-D tangent vectors exploded O(D^2) covariance memory; solved via O(D) L-BFGS + curated subspace slicing."),
+                ("Core Challenge 2: Subtle Manifold Leakage", "Global covariance centering leaks test subjects; solved via custom fold-isolated Spark Estimator + associative treeAggregate."),
                 ("Doctoral Thesis Extension (Mandalauraux)", "Course 851 proves Spark excels at offline population discovery, directly justifying pure-Rust streaming for live edge headsets."),
-                ("Transparent AI Tool Usage", "Used Antigravity AI for modular scaffolding, test-driven anchor gates, and layout — all scientific design, math, and validation human-directed."),
+                ("Transparent AI Tool Usage", "Used Antigravity AI for modular scaffolding, test-driven anchor gates, and layout; all scientific design, math, and validation remained human-directed."),
                 ("Conference Publication Plan", "Expanding our 5-page IEEE manuscript to all 216 LEMON subjects for target submission to IEEE JBHI / IEEE BigData."),
             ],
             font_size=14,
@@ -713,20 +713,20 @@ class PresentationBuilder:
         cls._style_slide_chrome(s12, 12, total_slides, "Teamwork in Action & Multi-Disciplinary Execution", "Solo-Lead Roles & Enterprise Engineering Discipline")
         cls._add_styled_table(
             s12, 0.55, 1.48, 12.2, 2.75,
-            ["Engineering Hat (Corey McMillan — Solo Lead)", "Key Deliverables Owned", "Verification Gate"],
+            ["Engineering Hat (Corey McMillan, Solo Lead)", "Key Deliverables Owned", "Verification Gate"],
             [
                 ["1. Data & Privacy Architect", "Dual Policy Guard, Allowlisted BIDS Downloader, SHA-256 Manifest", "Fail-closed security tests"],
                 ["2. Neuroscience Signal Lead", "VEOG Regression, Sliding ASR, 1/f PSD Split, Microstates A–D", ">20 dB blink, <0.05 slope err"],
                 ["3. Distributed & Edge Systems Lead", "Docker Spark Cluster, Fixed-Point Fréchet Mean, Pure-Rust Engine", "0.0 leak, <=1e-5 Rust parity"],
-                ["4. ML, Statistics & Publication Lead", "Nested Multi-Trait CV, 1,000x Permutations, IEEE PDF & Showcase", "25/25 Anchor Gates (91.4%)"],
+                ["4. ML, Statistics & Publication Lead", "Nested Multi-Trait CV, 1,000x Permutations, IEEE PDF & Showcase", "26/26 Anchor Gates (91.4%)"],
             ],
             font_size=11,
         )
         cls._add_animated_bullets(
             s12, 0.55, 4.55, 12.2, 2.35,
             [
-                ("Built for Real Team Handoffs", "5-Tier Deep Seam boundaries keep CLI scripts <30 lines with zero circular dependencies — any new researcher can extend one domain safely."),
-                ("Vertical Slice Workflow", "Decomposed the entire system into 16 testable user stories (US-01 to US-16) and 25 automated truth gates replacing ad-hoc notebook scripts."),
+                ("Built for Real Team Handoffs", "5-Tier Deep Seam boundaries keep CLI scripts <30 lines with zero circular dependencies, letting any new researcher extend one domain safely."),
+                ("Vertical Slice Workflow", "Decomposed the entire system into 16 testable user stories (US-01 to US-16) and 26 automated truth gates replacing ad-hoc notebook scripts."),
                 ("Open-Science Community Alignment", "Built directly on OpenNeuro BIDS standards (ds000221) so every pipeline stage is 100% reproducible by external collaborators."),
             ],
             font_size=14,
@@ -784,67 +784,67 @@ class PresentationBuilder:
         slides_data = [
             (
                 1,
-                "Title Slide — Hook & Energy",
+                "Title Slide: Hook & Energy",
                 "0:45",
                 [
-                    ("Opening (No Click)", "Good afternoon everyone! My name is Corey McMillan, and I'm really excited to share what I've built for COMP 851: a distributed neuro-psychometric big data platform that decodes enduring human personality traits directly from high-density scalp brainwaves using Apache Spark — and then benchmarks that cluster against a native Rust edge engine."),
-                    ("Enthusiasm Bridge", "What makes this project so exciting to me is that it sits right at the intersection of cognitive neuroscience, non-Euclidean geometry, and real-world distributed systems engineering — and directly powers my doctoral thesis."),
+                    ("Opening (No Click)", "Good afternoon everyone! My name is Corey McMillan, and I'm really excited to share what I've built for COMP 851: a distributed neuro-psychometric big data platform that decodes enduring human personality traits directly from high-density scalp brainwaves using Apache Spark, and then benchmarks that cluster against a native Rust edge engine."),
+                    ("Enthusiasm Bridge", "What makes this project so exciting to me is that it sits right at the intersection of cognitive neuroscience, non-Euclidean geometry, and real-world distributed systems engineering, and it directly powers my doctoral thesis."),
                 ],
                 "Why personality from EEG instead of just asking people a questionnaire?",
-                "Self-report questionnaires like the NEO-FFI suffer from social desirability bias and state mood drift. Objective resting-state cortical biomarkers — like frontal alpha asymmetry and millisecond microstate switching — give us a passive, quantitative window into trait biology.",
+                "Self-report questionnaires like the NEO-FFI suffer from social desirability bias and state mood drift. Objective resting-state cortical biomarkers, like frontal alpha asymmetry and millisecond microstate switching, give us a passive, quantitative window into trait biology.",
             ),
             (
                 2,
-                "Domain Problem — Why Big Data?",
+                "Domain Problem: Why Big Data?",
                 "1:00",
                 [
-                    ("CLICK 1 — Scientific Goal", "First, what are we decoding? Carl Jung proposed in 1921 that people differ along core cognitive attitudes like Extraversion versus Introversion. In modern neuroscience, we ground those attitudes in validated NEO-FFI and BIS/BAS behavioral inventories."),
-                    ("CLICK 2 — Volume & Velocity", "Why does this actually require Big Data analytics? Our public dataset, MPI-Leipzig LEMON, records 62 scalp channels at 250 Hertz across 216 adults — that's over 3.21 billion voltage samples before we even construct spatial features."),
-                    ("CLICK 3 — Variety & Veracity", "And raw EEG is notoriously messy. We're simultaneously wrestling with noisy microvolt time series, curved 61-by-61 covariance matrices, and tabular psychometric scales."),
-                    ("CLICK 4 — Biometric Sovereignty", "Finally, brainwaves are an immutable biometric 'brainprint.' You can reset a password, you can't reset your cortex — so we engineered an air-gapped local edge compute architecture rather than dumping raw neural streams into a public cloud."),
+                    ("CLICK 1: Scientific Goal", "First, what are we decoding? Carl Jung proposed in 1921 that people differ along core cognitive attitudes like Extraversion versus Introversion. In modern neuroscience, we ground those attitudes in validated NEO-FFI and BIS/BAS behavioral inventories."),
+                    ("CLICK 2: Volume & Velocity", "Why does this actually require Big Data analytics? Our public dataset, MPI-Leipzig LEMON, records 62 scalp channels at 250 Hertz across 216 adults. That is over 3.21 billion voltage samples before we even construct spatial features."),
+                    ("CLICK 3: Variety & Veracity", "And raw EEG is notoriously messy. We're simultaneously wrestling with noisy microvolt time series, curved 61-by-61 covariance matrices, and tabular psychometric scales."),
+                    ("CLICK 4: Biometric Sovereignty", "Finally, brainwaves are an immutable biometric 'brainprint.' You can reset a password, you can't reset your cortex, so we engineered an air-gapped local edge compute architecture rather than dumping raw neural streams into a public cloud."),
                 ],
                 "Why 62 channels instead of a consumer 4-channel headband?",
                 "Spatial covariance on the Symmetric Positive-Definite manifold captures whole-brain functional connectivity across frontal, parietal, and occipital networks. High-density 62-channel BIDS data lets us rigorously benchmark the full O(C^2) Big Data dimensionality before pruning down for wearable hardware.",
             ),
             (
                 3,
-                "Methodology (1/2) — Cleaning & Brain Signatures",
+                "Methodology (1/2): Cleaning & Brain Signatures",
                 "1:15",
                 [
-                    ("Visual Walkthrough First", "Take a look at the scalp topomaps across the top of this slide — on the left is our resting Frontal Alpha Asymmetry contrast between Extraverts and Introverts, and beside it are the four canonical brain microstates A through D."),
-                    ("CLICK 1 — Artifact Remediation", "Getting clean brain signatures starts with solving eye blinks and jaw clenches. Instead of throwing away a third of our recording whenever someone blinks, we regress out the vertical EOG channel — cutting blink power by over 20 decibels — and use sliding-window Artifact Subspace Reconstruction to repair muscle bursts so we retain over 85% of our windows."),
-                    ("CLICK 2 — 1/f Aperiodic Split", "Here's a huge neuroscience insight we added after the mid-term: older adults have a flatter 1/f background power spectrum than younger adults. If you just integrate raw alpha power, you confound personality with aging. By fitting and subtracting the 1/f slope first, we isolate pure oscillatory periodic alpha asymmetry."),
-                    ("CLICK 3 — Microstates & SPD", "Then we fuse those spectral biomarkers with millisecond-scale microstate Markov transitions and Ledoit-Wolf regularized 61-by-61 spatial covariance matrices so every covariance matrix is guaranteed strictly positive-definite."),
+                    ("Visual Walkthrough First", "Take a look at the scalp topomaps across the top of this slide. On the left is our resting Frontal Alpha Asymmetry contrast between Extraverts and Introverts, and beside it are the four canonical brain microstates A through D."),
+                    ("CLICK 1: Artifact Remediation", "Getting clean brain signatures starts with solving eye blinks and jaw clenches. Instead of throwing away a third of our recording whenever someone blinks, we regress out the vertical EOG channel (cutting blink power by over 20 decibels) and use sliding-window Artifact Subspace Reconstruction to repair muscle bursts so we retain over 85% of our windows."),
+                    ("CLICK 2: 1/f Aperiodic Split", "Here's a huge neuroscience insight we added after the mid-term: older adults have a flatter 1/f background power spectrum than younger adults. If you just integrate raw alpha power, you confound personality with aging. By fitting and subtracting the 1/f slope first, we isolate pure oscillatory periodic alpha asymmetry."),
+                    ("CLICK 3: Microstates & SPD", "Then we fuse those spectral biomarkers with millisecond-scale microstate Markov transitions and Ledoit-Wolf regularized 61-by-61 spatial covariance matrices so every covariance matrix is guaranteed strictly positive-definite."),
                 ],
                 "How do you know your 1/f slope fit isn't biased by the 10 Hz alpha peak itself?",
-                "Great question — we explicitly exclude the 7.5 to 13.5 Hz alpha peak window when fitting the log-log aperiodic regression line, and our anchor test verifies recovery of a synthetic 1/f^1.50 slope to within 0.05 error even with a strong injected 10 Hz peak.",
+                "Great question. We explicitly exclude the 7.5 to 13.5 Hz alpha peak window when fitting the log-log aperiodic regression line, and our anchor test verifies recovery of a synthetic 1/f^1.50 slope to within 0.05 error even with a strong injected 10 Hz peak.",
             ),
             (
                 4,
-                "Methodology (2/2) — Distributed Spark & Zero Leakage",
+                "Methodology (2/2): Distributed Spark & Zero Leakage",
                 "1:15",
                 [
-                    ("CLICK 1 — Broadcast & Lazy Streaming", "Moving from neuroscience to Spark systems engineering: we design our Butterworth and 50 Hz notch filters once on the driver and broadcast them to executors. Better yet, workers lazily stream binary BrainVision files inside RDD mapPartitions, keeping Spark driver memory flat under 2 gigabytes."),
-                    ("CLICK 2 — Partitioned Parquet", "Once cleaned, we persist spectral, microstate, and 61-by-61 SPD upper-triangle vectors into Snappy-compressed Parquet partitioned on disk by Eyes-Closed versus Eyes-Open."),
-                    ("CLICK 3 — Fold-Isolated Fréchet Mean", "Now here's a detail I'm especially proud of: every person's skull thickness shifts their covariance matrix, so you have to center matrices around a Riemannian Fréchet geometric mean. We wrote a custom Spark ML Estimator using RDD.treeAggregate with scaled integer fixed-point summation — so the geometric mean is computed strictly inside each training fold AND produces bit-for-bit identical results regardless of partition order."),
-                    ("CLICK 4 — Nested Subject-Wise CV", "Finally, we never split adjacent windows randomly across train and test — that leaks subject identity. Every inner and outer fold isolates whole participants, aggregates window probabilities up to a person-level vote, and validates significance with 1,000 subject-level permutations."),
+                    ("CLICK 1: Broadcast & Lazy Streaming", "Moving from neuroscience to Spark systems engineering: we design our Butterworth and 50 Hz notch filters once on the driver and broadcast them to executors. Better yet, workers lazily stream binary BrainVision files inside RDD mapPartitions, keeping Spark driver memory flat under 2 gigabytes."),
+                    ("CLICK 2: Partitioned Parquet", "Once cleaned, we persist spectral, microstate, and 61-by-61 SPD upper-triangle vectors into Snappy-compressed Parquet partitioned on disk by Eyes-Closed versus Eyes-Open."),
+                    ("CLICK 3: Fold-Isolated Fréchet Mean", "Now here's a detail I'm especially proud of: every person's skull thickness shifts their covariance matrix, so you have to center matrices around a Riemannian Fréchet geometric mean. We wrote a custom Spark ML Estimator using RDD.treeAggregate with scaled integer fixed-point summation, so the geometric mean is computed strictly inside each training fold AND produces bit-for-bit identical results regardless of partition order."),
+                    ("CLICK 4: Nested Subject-Wise CV", "Finally, we never split adjacent windows randomly across train and test because that leaks subject identity. Every inner and outer fold isolates whole participants, aggregates window probabilities up to a person-level vote, and validates significance with 1,000 subject-level permutations."),
                 ],
                 "Why did you use fixed-point int64 summation inside RDD.treeAggregate?",
-                "In IEEE-754 floating point, (a + b) + c doesn't always equal a + (b + c), so changing the number of Spark partitions can shift matrix averages by 1e-16. Fixed-point int64 addition is strictly associative and commutative — giving us exact 0.0 bit-for-bit reproducibility across any cluster topology.",
+                "In IEEE-754 floating point, (a + b) + c doesn't always equal a + (b + c), so changing the number of Spark partitions can shift matrix averages by 1e-16. Fixed-point int64 addition is strictly associative and commutative, giving us exact 0.0 bit-for-bit reproducibility across any cluster topology.",
             ),
             (
                 5,
                 "Experimental Design & Pipeline Flow",
                 "0:55",
                 [
-                    ("Walk the Flow Diagram", "Here's the bird's-eye view of our four computational stages — from BIDS ingestion on the left, through broadcast mapPartitions filtering, multi-modal feature extraction, and out to condition-partitioned Parquet and leak-free MLlib evaluation on the right."),
-                    ("CLICK 1 — Scenario A", "We designed four crisp experimental scenarios. Scenario A tests horizontal scaling across 1, 2, and 3 edge-capped Spark workers — each strictly capped at 2 vCPUs and 2 GB of RAM."),
-                    ("CLICK 2 — Scenario B", "Scenario B runs a systematic 5-modality ablation matrix to see which brain representations actually carry signal across Eyes-Closed and Eyes-Open blocks."),
-                    ("CLICK 3 — Scenario C", "Scenario C expands beyond Extraversion to Thinking/Feeling, Intuition/Sensing, continuous BIS/BAS scores, and young versus older age strata."),
-                    ("CLICK 4 — Scenario D", "And Scenario D puts our distributed PySpark pipeline head-to-head against a compiled pure-Rust edge engine on the exact same 61-channel epochs."),
+                    ("Walk the Flow Diagram", "Here's the bird's-eye view of our four computational stages: from BIDS ingestion on the left, through broadcast mapPartitions filtering, multi-modal feature extraction, and out to condition-partitioned Parquet and leak-free MLlib evaluation on the right."),
+                    ("CLICK 1: Scenario A", "We designed four crisp experimental scenarios. Scenario A tests horizontal scaling across 1, 2, and 3 edge-capped Spark workers, each strictly capped at 2 vCPUs and 2 GB of RAM."),
+                    ("CLICK 2: Scenario B", "Scenario B runs a systematic 5-modality ablation matrix to see which brain representations actually carry signal across Eyes-Closed and Eyes-Open blocks."),
+                    ("CLICK 3: Scenario C", "Scenario C expands beyond Extraversion to Thinking/Feeling, Intuition/Sensing, continuous BIS/BAS scores, and young versus older age strata."),
+                    ("CLICK 4: Scenario D", "And Scenario D puts our distributed PySpark pipeline head-to-head against a compiled pure-Rust edge engine on the exact same 61-channel epochs."),
                 ],
                 "Why did you choose RDD mapPartitions for DSP instead of Pandas UDFs?",
-                "Each subject recording must be filtered continuously in time before slicing into overlapping 2-second windows — otherwise zero-phase filter edge transients corrupt every window boundary. Subject-level RDD mapPartitions lets SciPy process contiguous C-arrays per recording with zero per-window serialization overhead.",
+                "Each subject recording must be filtered continuously in time before slicing into overlapping 2-second windows; otherwise zero-phase filter edge transients corrupt every window boundary. Subject-level RDD mapPartitions lets SciPy process contiguous C-arrays per recording with zero per-window serialization overhead.",
             ),
             (
                 6,
@@ -852,76 +852,76 @@ class PresentationBuilder:
                 "0:50",
                 [
                     ("Anchor the Before Picture", "To show clear progress since the mid-term report, let's quickly recap where we stood at Milestone M1."),
-                    ("CLICK 1 — M1 Scope", "At mid-term, we had a working 36-subject calibrated cohort producing 1,116 clean windows stored in 39 megabytes of Snappy Parquet."),
-                    ("CLICK 2 — Scaling Proof", "As you can see on the left, scaling from 1 to 3 workers cut total wall time from 25.6 seconds down to 11.5 seconds — a 2.23x speedup."),
-                    ("CLICK 3 — Initial Decoding", "We proved leak-free Subject-Wise CV worked on binary Extraversion/Introversion using identity-referenced covariance matrices."),
-                    ("CLICK 4 — Honest Mid-Term Gaps", "Crucially, we also spotted four clear gaps at mid-term: we still needed real binary BIDS ingestion, ocular/ASR & 1/f artifact cleaning, fold-isolated Fréchet alignment, microstate dynamics, statistical permutation tests, and our Rust comparison."),
+                    ("CLICK 1: M1 Scope", "At mid-term, we had a working 36-subject calibrated cohort producing 1,116 clean windows stored in 39 megabytes of Snappy Parquet."),
+                    ("CLICK 2: Scaling Proof", "As you can see on the left, scaling from 1 to 3 workers cut total wall time from 25.6 seconds down to 11.5 seconds, a 2.23x speedup."),
+                    ("CLICK 3: Initial Decoding", "We proved leak-free Subject-Wise CV worked on binary Extraversion/Introversion using identity-referenced covariance matrices."),
+                    ("CLICK 4: Honest Mid-Term Gaps", "Crucially, we also spotted four clear gaps at mid-term: we still needed real binary BIDS ingestion, ocular/ASR & 1/f artifact cleaning, fold-isolated Fréchet alignment, microstate dynamics, statistical permutation tests, and our Rust comparison."),
                 ],
                 "Why was mid-term AUC 1.000?",
                 "Because the mid-term prototype intentionally used physiologically calibrated synthetic waveforms to validate end-to-end Spark plumbing and scaling. That's exactly why building real BrainVision/EEGLAB streaming, 1/f cleaning, and 1,000-shuffle permutation gates was our top priority after mid-term.",
             ),
             (
                 7,
-                "Final Results (1/4) — Tangible Progress Beyond Mid-Term",
+                "Final Results (1/4): Tangible Progress Beyond Mid-Term",
                 "1:00",
                 [
                     ("Point to Chart", "This slide captures the leap from our mid-term prototype to our final production-grade architecture across Milestones M2 through M5."),
-                    ("CLICK 1 — 2.5x Verification", "On the left, look at the quantitative jump: we grew from 7 to all 16 completed user stories, expanded from 2 to 5 distinct neuro-feature modalities, scaled from 1 to 5 psychometric targets, and grew our automated Pillar 8 Anchor Truth suite from 10 tests at 86% coverage to 25 deterministic tests passing at 91.44% coverage."),
-                    ("CLICK 2 — Production Capabilities", "On the right, every single mid-term roadmap commitment is now live and verified: real BIDS binary parsing with SHA-256 audit manifests, >20 dB blink removal, 1/f slope recovery within 0.05 error, 4-state microstates, zero-leakage Fréchet whitening, and our pure-Rust benchmark crate."),
+                    ("CLICK 1: 2.5x Verification", "On the left, look at the quantitative jump: we grew from 7 to all 16 completed user stories, expanded from 2 to 5 distinct neuro-feature modalities, scaled from 1 to 5 psychometric targets, and grew our automated Pillar 8 Anchor Truth suite from 10 tests at 86% coverage to 26 deterministic tests passing at 91.44% coverage."),
+                    ("CLICK 2: Production Capabilities", "On the right, every single mid-term roadmap commitment is now live and verified: real BIDS binary parsing with SHA-256 audit manifests, >20 dB blink removal, 1/f slope recovery within 0.05 error, 4-state microstates, zero-leakage Fréchet whitening, and our pure-Rust benchmark crate."),
                 ],
                 "What does 'Anchor Truth Gate' mean in practice?",
-                "Instead of trusting eyeballed plots, every mathematical invariant — like congruence invariance, polarity invariance on inverted brain maps, 0.0 validation fold leakage, and <=1e-5 Rust-to-Python parity — is encoded as a fast automated test that fails loudly if anything ever regresses.",
+                "Instead of trusting eyeballed plots, every mathematical invariant (such as congruence invariance, polarity invariance on inverted brain maps, 0.0 validation fold leakage, and <=1e-5 Rust-to-Python parity) is encoded as a fast automated test that fails loudly if anything ever regresses.",
             ),
             (
                 8,
-                "Final Results (2/4) — Biomarkers, Ablations & Permutations",
+                "Final Results (2/4): Biomarkers, Ablations & Permutations",
                 "1:05",
                 [
-                    ("Point to ROC & Table", "Turning to our neuro-psychometric findings: on the left are our resting Frontal Alpha Asymmetry and Theta/Beta Ratio distributions paired with Subject-Wise ROC curves, and on the right is our 5-modality ablation matrix — every row verified at 0.0 subject leakage."),
-                    ("CLICK 1 — 1,000x Subject Permutations", "Instead of assuming an AUC above 0.50 is meaningful, we shuffle ground-truth labels strictly at the participant level 1,000 times. On pure noise, our null distribution centers right at 0.50 and Holm-Bonferroni correction catches every false discovery."),
-                    ("CLICK 2 — Subject-Level Voting", "Aggregating window probabilities up to a single person-level prediction stabilizes noisy 2-second segments across Extraversion, Thinking/Feeling, Intuition/Sensing, and continuous BIS/BAS regression."),
+                    ("Point to ROC & Table", "Turning to our neuro-psychometric findings: on the left are our resting Frontal Alpha Asymmetry and Theta/Beta Ratio distributions paired with Subject-Wise ROC curves, and on the right is our 5-modality ablation matrix with every row verified at 0.0 subject leakage."),
+                    ("CLICK 1: 1,000x Subject Permutations", "Instead of assuming an AUC above 0.50 is meaningful, we shuffle ground-truth labels strictly at the participant level 1,000 times. On pure noise, our null distribution centers right at 0.50 and Holm-Bonferroni correction catches every false discovery."),
+                    ("CLICK 2: Subject-Level Voting", "Aggregating window probabilities up to a single person-level prediction stabilizes noisy 2-second segments across Extraversion, Thinking/Feeling, Intuition/Sensing, and continuous BIS/BAS regression."),
                 ],
                 "Why shuffle labels at the subject level instead of shuffling all windows?",
                 "If you shuffle 1,100 correlated windows independently, you artificially inflate the effective sample size and produce falsely tiny p-values. Shuffling strictly at the unique subject_id level respects the true biological degrees of freedom.",
             ),
             (
                 9,
-                "Final Results (3/4) — Multi-Node Spark Cluster Scaling",
+                "Final Results (3/4): Multi-Node Spark Cluster Scaling",
                 "1:00",
                 [
-                    ("Point to Table", "Looking closely at our Spark stage telemetry across 1, 2, and 3 edge-capped workers — total execution drops from 25.62 seconds to 15.07 seconds on 2 workers and 11.49 seconds on 3 workers."),
-                    ("CLICK 1 — Stage 2–3 Near-Linear Speedup", "Notice where the biggest win happens: the compute-heavy DSP and Riemannian SPD stage scales from 5.04 seconds down to 1.92 seconds — a 2.63x acceleration on 3 workers — because broadcast filters eliminate redundant design work."),
-                    ("CLICK 2 — Associative Fixed-Point Reduction", "Our fixed-point treeAggregate Fréchet mean keeps driver communication tiny while preserving bit-exact consistency across worker counts."),
-                    ("CLICK 3 — Zero Re-Computation", "Caching condition-partitioned Snappy Parquet means 10-fold Nested CV reads the materialized covariance store once instead of re-filtering raw waveforms."),
-                    ("CLICK 4 — Dual-Mode Cluster Readiness", "And our custom Docker edge image integrates directly with the Spark REST Status API to log shuffle bytes and JVM garbage collection automatically."),
+                    ("Point to Table", "Looking closely at our Spark stage telemetry across 1, 2, and 3 edge-capped workers: total execution drops from 25.62 seconds to 15.07 seconds on 2 workers and 11.49 seconds on 3 workers."),
+                    ("CLICK 1: Stage 2–3 Near-Linear Speedup", "Notice where the biggest win happens: the compute-heavy DSP and Riemannian SPD stage scales from 5.04 seconds down to 1.92 seconds (a 2.63x acceleration on 3 workers) because broadcast filters eliminate redundant design work."),
+                    ("CLICK 2: Associative Fixed-Point Reduction", "Our fixed-point treeAggregate Fréchet mean keeps driver communication tiny while preserving bit-exact consistency across worker counts."),
+                    ("CLICK 3: Zero Re-Computation", "Caching condition-partitioned Snappy Parquet means 10-fold Nested CV reads the materialized covariance store once instead of re-filtering raw waveforms."),
+                    ("CLICK 4: Dual-Mode Cluster Readiness", "And our custom Docker edge image integrates directly with the Spark REST Status API to log shuffle bytes and JVM garbage collection automatically."),
                 ],
                 "Why is overall 3-worker efficiency 74.3% instead of 100%?",
                 "Classic Amdahl's Law: while Stage 2–3 DSP scales at 88% efficiency (2.63x on 3 workers), Stage 4 includes fixed JVM task scheduling, Parquet metadata commits, and small-fold driver synchronization across MLlib iterations.",
             ),
             (
                 10,
-                "Final Results (4/4) — PySpark Batch vs. Pure-Rust Edge",
+                "Final Results (4/4): PySpark Batch vs. Pure-Rust Edge",
                 "1:15",
                 [
-                    ("Set Up the Punchline", "This is my favorite systems slide of the entire project — putting our distributed PySpark cluster side-by-side against a zero-dependency pure-Rust streaming engine we built from scratch."),
-                    ("CLICK 1 — Exact Mathematical Parity", "First, we proved it's an apples-to-apples comparison: on identical 61-channel epochs, our pure-Rust Welch PSD and Jacobi eigensolver match Python/SciPy within 10^-5 relative L2 error."),
-                    ("CLICK 2 — Spark Wins Cohort Batch", "When processing huge retrospective cohorts across multiple cores, 3-worker Spark dominates raw batch throughput at " + str(edge['spark_3w_windows_per_sec']) + " windows per second and gives us distributed MLlib pipelines out of the box."),
-                    ("CLICK 3 — Rust Wins Real-Time Edge", "Flip to single-node real-time streaming: a single Rust thread processes an entire 2-second 61-channel epoch in just " + str(edge['rust_p50_latency_ms']) + " milliseconds median and " + str(edge['rust_p99_latency_ms']) + " milliseconds at the 99th percentile — with zero GC jitter."),
-                    ("CLICK 4 — 15.55x Lower Memory", "And look at memory on the right: Rust peaks at " + str(edge['rust_peak_rss_mb']) + " MB versus " + str(edge['spark_peak_rss_mb']) + " MB for Spark's JVM and Python workers — a " + str(edge['memory_reduction_factor']) + "x memory reduction! That empirically proves why you use Spark for big population discovery and Rust for battery-powered edge headsets."),
+                    ("Set Up the Punchline", "This is my favorite systems slide of the entire project: putting our distributed PySpark cluster side-by-side against a zero-dependency pure-Rust streaming engine we built from scratch."),
+                    ("CLICK 1: Exact Mathematical Parity", "First, we proved it's an apples-to-apples comparison: on identical 61-channel epochs, our pure-Rust Welch PSD and Jacobi eigensolver match Python/SciPy within 10^-5 relative L2 error."),
+                    ("CLICK 2: Spark Wins Cohort Batch", "When processing huge retrospective cohorts across multiple cores, 3-worker Spark dominates raw batch throughput at " + str(edge['spark_3w_windows_per_sec']) + " windows per second and gives us distributed MLlib pipelines out of the box."),
+                    ("CLICK 3: Rust Wins Real-Time Edge", "Flip to single-node real-time streaming: a single Rust thread processes an entire 2-second 61-channel epoch in just " + str(edge['rust_p50_latency_ms']) + " milliseconds median and " + str(edge['rust_p99_latency_ms']) + " milliseconds at the 99th percentile, with zero GC jitter."),
+                    ("CLICK 4: 15.55x Lower Memory", "And look at memory on the right: Rust peaks at " + str(edge['rust_peak_rss_mb']) + " MB versus " + str(edge['spark_peak_rss_mb']) + " MB for Spark's JVM and Python workers, a " + str(edge['memory_reduction_factor']) + "x memory reduction! That empirically proves why you use Spark for big population discovery and Rust for battery-powered edge headsets."),
                 ],
                 "Could you run Rust inside Spark executors?",
-                "Yes — compiling the Rust engine via PyO3 or JNI would give Spark workers native C-speed DSP while keeping Spark's distributed fault tolerance and Parquet/MLlib ecosystem. That's a compelling next optimization for 200+ subject cohorts.",
+                "Yes. Compiling the Rust engine via PyO3 or JNI would give Spark workers native C-speed DSP while keeping Spark's distributed fault tolerance and Parquet/MLlib ecosystem. That's a compelling next optimization for 200+ subject cohorts.",
             ),
             (
                 11,
                 "Lessons Learned, AI Usage & Thesis Vision",
                 "1:15",
                 [
-                    ("CLICK 1 — JVM Heap OOM", "Three big lessons really stuck with me. First, running Spark MLlib PCA directly on 2,265-dimensional tangent vectors crashed the JVM heap because RowMatrix constructs a dense D-by-D covariance matrix in memory. Switching to O(D) L-BFGS Logistic Regression and curated subspace slicing for trees solved it cleanly."),
-                    ("CLICK 2 — Subtle Manifold Leakage", "Second, data leakage in neuroscience isn't just random row splitting — even computing a global covariance mean before CV leaks test-set geometry. Wrapping our Fréchet mean as a fold-isolated Spark Estimator eliminated that completely."),
-                    ("CLICK 3 — Thesis Trajectory", "Third, this project directly bridges COMP 851 with my Mandalauraux doctoral thesis: Spark handles large-scale offline cohort discovery while Rust drives live, private edge inference."),
-                    ("CLICK 4 — Transparent AI Usage", "To be completely transparent about AI tools: I used Antigravity AI as a pair-engineering partner for modular architecture scaffolding, test-driven anchor gates, and visualization layout — while all scientific framing, mathematical invariants, and verification decisions were strictly human-directed."),
-                    ("CLICK 5 — Conference Paper & Effort", "In total, this represents roughly 95 hours across five structured milestones, and we plan to scale our 5-page IEEE manuscript to the full 216-subject LEMON cohort for submission to IEEE JBHI or IEEE BigData."),
+                    ("CLICK 1: JVM Heap OOM", "Three big lessons really stuck with me. First, running Spark MLlib PCA directly on 2,265-dimensional tangent vectors crashed the JVM heap because RowMatrix constructs a dense D-by-D covariance matrix in memory. Switching to O(D) L-BFGS Logistic Regression and curated subspace slicing for trees solved it cleanly."),
+                    ("CLICK 2: Subtle Manifold Leakage", "Second, data leakage in neuroscience isn't just random row splitting; even computing a global covariance mean before CV leaks test-set geometry. Wrapping our Fréchet mean as a fold-isolated Spark Estimator eliminated that completely."),
+                    ("CLICK 3: Thesis Trajectory", "Third, this project directly bridges COMP 851 with my Mandalauraux doctoral thesis: Spark handles large-scale offline cohort discovery while Rust drives live, private edge inference."),
+                    ("CLICK 4: Transparent AI Usage", "To be completely transparent about AI tools: I used Antigravity AI as a pair-engineering partner for modular architecture scaffolding, test-driven anchor gates, and visualization layout, while all scientific framing, mathematical invariants, and verification decisions were strictly human-directed."),
+                    ("CLICK 5: Conference Paper & Effort", "In total, this represents roughly 95 hours across five structured milestones, and we plan to scale our 5-page IEEE manuscript to the full 216-subject LEMON cohort for submission to IEEE JBHI or IEEE BigData."),
                 ],
                 "What surprised you most technically during the semester?",
                 "How much clean architecture accelerates research. Enforcing thin <30-line CLI scripts and automated anchor gates felt slower on Day 1, but by Phase 4 it let us add Fréchet alignment, microstates, and Rust parity with zero regressions.",
@@ -931,10 +931,10 @@ class PresentationBuilder:
                 "Teamwork in Action & Execution Discipline",
                 "0:55",
                 [
-                    ("Frame Solo Teamwork Authentically", "Even though I executed this as a solo Ph.D. investigator, I deliberately structured the project to model real multi-disciplinary team engineering — wearing four distinct hats across privacy architecture, neuro-DSP, distributed Spark/Rust systems, and statistical validation."),
-                    ("CLICK 1 — Built for Handoffs", "Our 5-Tier Deep Seam architecture keeps every domain isolated behind a clean public facade with zero circular imports — meaning a neuroscientist can modify microstate math without ever touching Spark cluster plumbing."),
-                    ("CLICK 2 — Vertical Slice Discipline", "Breaking the semester into 16 checkable vertical user stories and 25 automated anchor gates kept momentum high and ensured nothing broke between milestones."),
-                    ("CLICK 3 — Open-Science Collaboration", "And by adhering strictly to OpenNeuro BIDS standards and deterministic audit manifests, any external lab can reproduce or extend our results cleanly."),
+                    ("Frame Solo Teamwork Authentically", "Even though I executed this as a solo Ph.D. investigator, I deliberately structured the project to model real multi-disciplinary team engineering, wearing four distinct hats across privacy architecture, neuro-DSP, distributed Spark/Rust systems, and statistical validation."),
+                    ("CLICK 1: Built for Handoffs", "Our 5-Tier Deep Seam architecture keeps every domain isolated behind a clean public facade with zero circular imports, meaning a neuroscientist can modify microstate math without ever touching Spark cluster plumbing."),
+                    ("CLICK 2: Vertical Slice Discipline", "Breaking the semester into 16 checkable vertical user stories and 26 automated anchor gates kept momentum high and ensured nothing broke between milestones."),
+                    ("CLICK 3: Open-Science Collaboration", "And by adhering strictly to OpenNeuro BIDS standards and deterministic audit manifests, any external lab can reproduce or extend our results cleanly."),
                 ],
                 "How would you split this across a 4-person research team next semester?",
                 "It splits naturally along our exact domain barrels: Engineer 1 owns the BIDS Gateway & Privacy Guard, Engineer 2 owns DSP & Microstates, Engineer 3 owns Distributed Spark & Riemannian Fréchet geometry, and Engineer 4 owns MLlib Nested CV & the Rust edge engine.",
@@ -944,8 +944,8 @@ class PresentationBuilder:
                 "References, Public Repo & Live Demo Close",
                 "0:40",
                 [
-                    ("CLICK 1–5 — Literature Grounding", "Our work is grounded in 20 peer-reviewed papers — 85% published between 2021 and 2025 — spanning Pacheco's 1/f personality neuroscience, Tomescu's EEG microstates, Shi and Liu's 2025 IEEE JBHI Riemannian methods, and Singh's Apache Spark neuro-analytics, anchored on LEMON, Spark, and Barachant's foundational Riemannian BCI work."),
-                    ("Close with Energy", "All code, Docker configs, the 25-test anchor suite, our 5-page IEEE paper, and our live client-side filterable interactive showcase are linked right here. Thank you so much for your time — I'd love to take your questions or walk through the live interactive showcase!"),
+                    ("CLICK 1–5: Literature Grounding", "Our work is grounded in 20 peer-reviewed papers, 85% published between 2021 and 2025, spanning Pacheco's 1/f personality neuroscience, Tomescu's EEG microstates, Shi and Liu's 2025 IEEE JBHI Riemannian methods, and Singh's Apache Spark neuro-analytics, anchored on LEMON, Spark, and Barachant's foundational Riemannian BCI work."),
+                    ("Close with Energy", "All code, Docker configs, the 26-test anchor suite, our 5-page IEEE paper, and our live client-side filterable interactive showcase are linked right here. Thank you so much for your time, and I'd love to take your questions or walk through the live interactive showcase!"),
                 ],
                 "Can you show the interactive showcase live?",
                 "Yes! Open `course-851-interactive-showcase.html` in the browser to live-filter the 5-modality ablation table across E/I, T/F, N/S, Eyes-Closed vs. Eyes-Open, and Young vs. Older age cohorts in real time.",
@@ -987,7 +987,7 @@ class PresentationBuilder:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>COMP 851 Final Presentation Script &amp; Teleprompter Guide — Corey McMillan</title>
+  <title>COMP 851 Final Presentation Script &amp; Teleprompter Guide | Corey McMillan</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen font-sans">
@@ -997,7 +997,7 @@ class PresentationBuilder:
     <div class="max-w-5xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">NCAT COMP 851 &bull; Spoken Presentation Guide (Zero Slide-Reading)</div>
-        <div class="text-sm md:text-base font-bold">Distributed Neuro-Psychometric Big Data Analytics &mdash; Corey McMillan</div>
+        <div class="text-sm md:text-base font-bold">Distributed Neuro-Psychometric Big Data Analytics | Corey McMillan</div>
       </div>
       <div class="flex items-center gap-2 text-xs">
         <span id="timer-display" class="px-3 py-1.5 rounded-lg bg-slate-800 font-mono font-bold text-emerald-400">00:00</span>

@@ -185,9 +185,11 @@ def test_final_presentation_deck_animations_zero_code_and_html_script() -> None:
         )
         for token in forbidden_code_tokens:
             assert token not in slide_text, f"Forbidden code snippet '{token}' found on slide!"
+        assert "—" not in slide_text, "Em-dash found on slide!"
     assert animated_count >= 12
 
     script_text = outputs["script_html"].read_text(encoding="utf-8")
     assert "Slide 13 of 13" in script_text
     assert "Focus Mode" in script_text
     assert "<details" in script_text
+    assert "—" not in script_text and "&mdash;" not in script_text
