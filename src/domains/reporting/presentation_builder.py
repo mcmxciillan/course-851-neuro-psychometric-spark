@@ -58,7 +58,7 @@ class PresentationBuilder:
             "Completed\nUser Stories",
         ]
         midterm_vals = [10, 86, 2, 1, 7]
-        final_vals = [25, 91.4, 5, 5, 16]
+        final_vals = [26, 90.6, 5, 5, 16]
         # Normalize each axis to 100% of final value for crisp visual bar comparison, annotating exact numbers
         y = np.arange(len(metrics))
         h = 0.36
@@ -606,7 +606,7 @@ class PresentationBuilder:
         cls._add_animated_bullets(
             s7, 0.55, 5.15, 12.2, 1.85,
             [
-                ("2.5x Stronger Verification", "Expanded automated Pillar 8 Anchor Gates from 10 tests (86% coverage) to 25 deterministic tests passing at 91.44% coverage."),
+                ("2.6x Stronger Verification", "Expanded automated Pillar 8 Anchor Gates from 10 tests (86% coverage) to 26 deterministic tests passing at 90.6% coverage."),
                 ("Production-Ready Neuro-Pipeline", "Added real BrainVision/EEGLAB streaming, >20 dB blink removal, 1/f slope recovery (<0.05 error), 4-state microstates, and 0.0-leakage Fréchet whitening."),
             ],
             font_size=14,
@@ -722,7 +722,7 @@ class PresentationBuilder:
                 ["1. Data & Privacy Architect", "Dual Policy Guard, Allowlisted BIDS Downloader, SHA-256 Manifest", "Fail-closed security tests"],
                 ["2. Neuroscience Signal Lead", "VEOG Regression, Sliding ASR, 1/f PSD Split, Microstates A–D", ">20 dB blink, <0.05 slope err"],
                 ["3. Distributed & Edge Systems Lead", "Docker Spark Cluster, Fixed-Point Fréchet Mean, Pure-Rust Engine", "0.0 leak, <=1e-5 Rust parity"],
-                ["4. ML, Statistics & Publication Lead", "Nested Multi-Trait CV, 1,000x Permutations, IEEE PDF & Showcase", "26/26 Anchor Gates (91.4%)"],
+                ["4. ML, Statistics & Publication Lead", "Nested Multi-Trait CV, 1,000x Permutations, IEEE PDF & Showcase", "26/26 Anchor Gates (90.6%)"],
             ],
             font_size=11,
         )
@@ -870,7 +870,7 @@ class PresentationBuilder:
                 "1:00",
                 [
                     ("Point to Chart", "This chart shows the real jump from our mid-term prototype to our finished system across all five milestones."),
-                    ("CLICK 1: Much Stronger Testing", "On the left, we went from 7 completed user stories to all 16, expanded from 2 feature types to 5, grew from 1 personality score to 5 targets, and more than doubled our automated safety tests from 10 up to 26, hitting 91.4 percent code coverage."),
+                    ("CLICK 1: Much Stronger Testing", "On the left, we went from 7 completed user stories to all 16, expanded from 2 feature types to 5, grew from 1 personality score to 5 targets, and more than doubled our automated safety tests from 10 up to 26, hitting over 90 percent code coverage."),
                     ("CLICK 2: Every Roadmap Item Delivered", "On the right, every gap we flagged at mid-term is now built and verified: real BIDS binary streaming with file checksums, 99-percent blink removal, age-slope correction, whole-brain microstates, zero-leakage alignment, and our standalone Rust engine."),
                 ],
                 "What do those 26 automated safety tests actually check?",
