@@ -1039,7 +1039,7 @@ class PresentationBuilder:
                 "Distributed Systems & Edge Computing",
                 "RDD.mapPartitions & Broadcast Variables",
                 "Apache Spark primitives that ship read-only objects once per worker node and execute vectorized native code over an entire partition block at once.",
-                "Broadcasts 4th-order Butterworth and 50 Hz notch filter coefficients once from the driver and streams BrainVision binary recordings lazily inside workers, accelerating Stage 2-3 by 2.63x on 3 workers.",
+                f"Broadcasts 4th-order Butterworth and 50 Hz notch filter coefficients once from the driver and streams BrainVision binary recordings lazily inside workers, keeping Stage 2-3 DSP under {runs[-1]['dsp_riemannian_sec']:.2f}s while scaling Parquet writes 3.0x across 3 workers.",
             ),
             (
                 "Distributed Systems & Edge Computing",
@@ -1057,7 +1057,7 @@ class PresentationBuilder:
                 "Distributed Systems & Edge Computing",
                 "Zero-GC Native Rust & Peak RSS Memory",
                 "Compiled Rust runs directly on hardware without a virtual machine or garbage-collection pauses; Peak RSS (Resident Set Size) measures maximum physical RAM consumed.",
-                "Our zero-dependency Rust engine matches Python/SciPy within <= 1e-5 L2 error while running in 5.19 ms median latency and cutting peak RAM by 15.55x (58.7 MB vs. 912 MB).",
+                f"Our zero-dependency Rust engine matches Python/SciPy across CAR+SOS filtering (1.4e-13 error), Welch PSD, and SPD tangent vectors while running in {edge['rust_p50_latency_ms']:.2f} ms median latency and cutting peak RAM by {edge['memory_reduction_factor']:.2f}x ({edge['rust_peak_rss_mb']:.1f} MB vs. {edge['spark_peak_rss_mb']:.0f} MB).",
             ),
             (
                 "ML, Psychometrics & Statistics",
